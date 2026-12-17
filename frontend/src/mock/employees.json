@@ -1,0 +1,44 @@
+[
+  {
+    "id": "michael",
+    "name": "Michael Scott",
+    "role": "Regional Manager",
+    "clearance": 3
+  },
+  {
+    "id": "dwight",
+    "name": "Dwight Schrute",
+    "role": "Assistant to the Regional Manager",
+    "clearance": 2
+  },
+  {
+    "id": "jim",
+    "name": "Jim Halpert",
+    "role": "Sales Representative",
+    "clearance": 1
+  },
+  {
+    "id": "pam",
+    "name": "Pam Beesly",
+    "role": "Office Administrator",
+    "clearance": 1
+  },
+  {
+    "id": "ryan",
+    "name": "Ryan Howard",
+    "role": "Temp",
+    "clearance": 1
+  },
+  {
+    "id": "angela",
+    "name": "Angela Martin",
+    "role": "Head of Accounting",
+    "clearance": 3
+  },
+  {
+    "id": "kevin",
+    "name": "Kevin Malone",
+    "role": "Accountant",
+    "clearance": 2
+  }
+]

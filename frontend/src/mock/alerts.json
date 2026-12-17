@@ -1,0 +1,138 @@
+[
+  {
+    "event_id": 38,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/ledger.xlsx at 19:30 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 1
+  },
+  {
+    "event_id": 30,
+    "employee_id": "dwight",
+    "rule": "after_hours_access",
+    "score": 35,
+    "reason": "dwight logged in to ws-dwight at 05:55 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 2
+  },
+  {
+    "event_id": 42,
+    "employee_id": "kevin",
+    "rule": "bulk_download",
+    "score": 75,
+    "reason": "kevin made 5 downloads in 19 minutes, the latest being finance/tax_summary.xlsx.",
+    "id": 3
+  },
+  {
+    "event_id": 28,
+    "employee_id": "jim",
+    "rule": "usb_after_download",
+    "score": 85,
+    "reason": "jim copied clients/client_list.csv to a USB drive 7 minutes after downloading it.",
+    "id": 4
+  },
+  {
+    "event_id": 42,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/tax_summary.xlsx at 19:49 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 5
+  },
+  {
+    "event_id": 44,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin copied finance/audit_notes.xlsx to a USB drive at 20:05 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 6
+  },
+  {
+    "event_id": 44,
+    "employee_id": "kevin",
+    "rule": "usb_after_download",
+    "score": 85,
+    "reason": "kevin copied finance/audit_notes.xlsx to a USB drive 11 minutes after downloading it.",
+    "id": 7
+  },
+  {
+    "event_id": 27,
+    "employee_id": "jim",
+    "rule": "bulk_download",
+    "score": 65,
+    "reason": "jim downloaded clients/client_list.csv, a large file (2.4 MB).",
+    "id": 8
+  },
+  {
+    "event_id": 40,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/payables.xlsx at 19:39 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 9
+  },
+  {
+    "event_id": 49,
+    "employee_id": "ryan",
+    "rule": "after_hours_access",
+    "score": 35,
+    "reason": "ryan opened finance/q4_margins.xlsx at 23:10 UTC on a Saturday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 10
+  },
+  {
+    "event_id": 43,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/audit_notes.xlsx at 19:54 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 11
+  },
+  {
+    "event_id": 29,
+    "employee_id": "dwight",
+    "rule": "after_hours_access",
+    "score": 35,
+    "reason": "dwight opened sales/leads.xlsx at 20:10 UTC on a Wednesday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 12
+  },
+  {
+    "event_id": 14,
+    "employee_id": "dwight",
+    "rule": "after_hours_access",
+    "score": 35,
+    "reason": "dwight logged in to ws-dwight at 06:40 UTC on a Tuesday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 13
+  },
+  {
+    "event_id": 50,
+    "employee_id": "ryan",
+    "rule": "external_email",
+    "score": 90,
+    "reason": "ryan emailed tips@competitor-paper.example, an address outside the company (1.8 MB sent).",
+    "id": 14
+  },
+  {
+    "event_id": 41,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/receivables.xlsx at 19:43 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 15
+  },
+  {
+    "event_id": 39,
+    "employee_id": "kevin",
+    "rule": "after_hours_access",
+    "score": 55,
+    "reason": "kevin downloaded finance/payroll_q4.xlsx at 19:34 UTC on a Thursday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 16
+  },
+  {
+    "event_id": 48,
+    "employee_id": "ryan",
+    "rule": "after_hours_access",
+    "score": 35,
+    "reason": "ryan logged in to ws-ryan at 23:02 UTC on a Saturday, outside business hours (07:00-19:00 UTC, Monday to Friday).",
+    "id": 17
+  }
+]
