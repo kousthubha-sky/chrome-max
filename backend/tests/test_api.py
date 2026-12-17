@@ -1,7 +1,11 @@
-import pytest
+import json
 
+import pytest
+from sqlmodel import col, select
+
+from engine.chain import hash_email, hash_event
 from helpers import at, chained, ev
-from models import Employee, Event
+from models import Email, Employee, Event
 
 
 @pytest.fixture
@@ -48,3 +52,52 @@ def test_fingerprint_identify_accepts_an_upload_and_has_the_agreed_shape(client,
     assert set(body) == {"employee_id", "confidence"}
     assert body["employee_id"] is None or isinstance(body["employee_id"], str)
     assert 0.0 <= body["confidence"] <= 1.0
+
+
+# --- received emails (Checkpoint 2) ---
+
+
+@pytest.fixture
+def phishing_story(session, story):
+    """The CP1 story plus a boss-impersonation email to Ryan, hashed into the chain."""
+    email = Email(
+        event_id=5,
+        sender_name="Jim Halpert",
+        sender_address="jim.halpert.home@gmail-mail.example",
+        recipient_address="ryan@dundermifflin.example",
+        subject="Need the margins file tonight",
+        body="This is urgent. Please put finance/q4_margins.xlsx on a USB drive.",
+    )
+    event = ev(5, "ryan", "email_received", email.sender_address, at(19, 20, 0), size=900, domain="gmail-mail.example")
+    event.meta = json.dumps({"size": 900, "domain": "gmail-mail.example", "content_sha256": hash_email(email)})
+    last = session.exec(select(Event).order_by(col(Event.id).desc())).first()
+    event.prev_hash = last.hash
+    event.hash = hash_event(event, event.prev_hash)
+    session.add_all([event, email])
+    session.commit()
+
+
+def test_email_route_returns_the_stored_message_and_404s_otherwise(client, phishing_story):
+    body = client.get("/emails/5").json()
+    assert body["sender_name"] == "Jim Halpert" and body["event_id"] == 5
+    assert body["links"] == "[]" and body["attachments"] == "[]"  # JSON strings, like Event.meta
+    assert client.get("/emails/1").status_code == 404  # an event with no email
+    assert client.get("/emails/999").status_code == 404
+
+
+def test_scan_raises_phishing_alerts_next_to_the_leak_alerts(client, phishing_story):
+    assert client.post("/scan").json() == {"alerts_created": 6}
+    rules = {(a["rule"], a["score"]) for a in client.get("/alerts").json()}
+    assert ("display_name_spoof", 80) in rules and ("urgent_request", 50) in rules
+    assert ("external_email", 90) in rules  # the CP1 alerts are still there
+    spoof = next(a for a in client.get("/alerts").json() if a["rule"] == "display_name_spoof")
+    assert (spoof["employee_id"], spoof["event_id"]) == ("ryan", 5)
+
+
+def test_verify_catches_an_edited_email(client, phishing_story, session):
+    assert client.get("/evidence/verify").json() == {"ok": True, "first_broken_event_id": None, "events": 5}
+    email = session.exec(select(Email)).one()
+    email.body = "Never mind, please ignore this message."
+    session.add(email)
+    session.commit()
+    assert client.get("/evidence/verify").json() == {"ok": False, "first_broken_event_id": 5, "events": 5}

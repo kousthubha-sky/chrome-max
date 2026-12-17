@@ -6,10 +6,10 @@ from sqlmodel import Session, col, delete, select
 
 from data.seed import seed
 from db import create_db, db_engine, get_session
-from engine.chain import verify_chain
+from engine.chain import verify_evidence
 from engine.fingerprint import identify
 from engine.rules import run_rules
-from models import Alert, Employee, Event
+from models import Alert, Email, Employee, Event
 
 
 @asynccontextmanager
@@ -50,11 +50,22 @@ def employee_timeline(employee_id: str, session: Session = Depends(get_session))
 def scan(session: Session = Depends(get_session)):
     """Run the detection rules over all events and replace the stored alerts."""
     events = session.exec(select(Event).order_by(col(Event.ts))).all()
-    alerts = run_rules(events)
+    emails = session.exec(select(Email)).all()
+    employees = session.exec(select(Employee)).all()
+    alerts = run_rules(events, emails, employees)
     session.exec(delete(Alert))
     session.add_all(alerts)
     session.commit()
     return {"alerts_created": len(alerts)}
+
+
+@app.get("/emails/{event_id}", response_model=Email)
+def received_email(event_id: int, session: Session = Depends(get_session)):
+    """The content of the received email behind an event."""
+    email = session.exec(select(Email).where(Email.event_id == event_id)).first()
+    if email is None:
+        raise HTTPException(status_code=404, detail="No email for this event")
+    return email
 
 
 @app.post("/fingerprint/identify")
@@ -68,7 +79,8 @@ def fingerprint_identify(file: UploadFile, session: Session = Depends(get_sessio
 
 @app.get("/evidence/verify")
 def evidence_verify(session: Session = Depends(get_session)):
-    """Check the event hash chain for tampering. Reports the first broken event, if any."""
+    """Check the event hash chain and every received email for tampering. Reports the first broken event, if any."""
     events = session.exec(select(Event).order_by(col(Event.id))).all()
-    ok, first_broken_event_id = verify_chain(events)
+    emails = session.exec(select(Email)).all()
+    ok, first_broken_event_id = verify_evidence(events, emails)
     return {"ok": ok, "first_broken_event_id": first_broken_event_id, "events": len(events)}
