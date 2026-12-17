@@ -31,7 +31,8 @@ Checkpoint 1 is done when all of these hold:
 
 ## Stack and layout
 
-Python FastAPI + SQLModel + SQLite backend, React (Vite, plain JavaScript) frontend.
+Python FastAPI + SQLModel backend, React (Vite, plain JavaScript) frontend.
+The database is SQLite by default, or Neon Postgres when `DATABASE_URL` is set in `backend/.env` (see README.md).
 
 ```
 backend/

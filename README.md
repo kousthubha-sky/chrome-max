@@ -4,7 +4,7 @@ A digital forensic system that finds and investigates data leaks at a fictional 
 
 This repo is the shared base our team of four branches from.
 
-Stack: Python FastAPI + SQLModel + SQLite backend, React (Vite) frontend.
+Stack: Python FastAPI + SQLModel backend (SQLite by default, Neon Postgres through `DATABASE_URL`), React (Vite) frontend.
 
 The full data, API and detection-rule contract is in `CLAUDE.md`.
 Ready-to-paste prompts for the open work are in `TEAM_PROMPTS.md`.
@@ -46,6 +46,28 @@ If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Pro
 On startup the tables are created and seeded with 12 employees and 273 events.
 The SQLite file is `backend/leakhunt.db` and it is git-ignored.
 The seed only runs on an empty database, so if you have an older `leakhunt.db` from an earlier version, stop the server and delete that file to reseed.
+
+## Use Neon (Postgres) instead of SQLite
+
+SQLite is the default and needs no setup.
+To use a Neon database instead:
+
+1. In the Neon console open your project, click Connect, and copy the connection string.
+2. Copy `backend/.env.example` to `backend/.env` and paste the string as the value of `DATABASE_URL`.
+3. Restart `uvicorn main:app --reload`. The tables are created and seeded on the first start.
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Notes:
+
+- `backend/.env` is git-ignored. Never commit the connection string or paste it into chat, because it contains the database password.
+- Everyone who uses the same Neon database shares one set of data. A scan replaces the alerts for all of us.
+- The seed only runs on an empty database. To reseed, run `DROP TABLE alert, event, employee;` in the Neon SQL Editor and restart the backend.
+- Tables are created once and never migrated, so a change to `models.py` needs the same drop and reseed.
+- Neon pauses idle databases, so the first request after a quiet spell can take a second or two.
+- The tests always use an in-memory SQLite database and never touch Neon.
 
 ## Run the backend tests
 
