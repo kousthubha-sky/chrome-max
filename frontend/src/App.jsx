@@ -203,6 +203,7 @@ export default function App() {
               email={emailReady ? emailData.email : null}
               error={emailData.error}
               alerts={emailAlerts}
+              tampered={openEmailId === brokenEventId}
               onClose={() => setOpenEmailId(null)}
             />
           )}

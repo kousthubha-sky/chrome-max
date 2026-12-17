@@ -148,7 +148,8 @@ c.commit()
 ```
 
 **Optional: show email tampering.**
-Edit Kevin's email, then click Verify evidence to see it name event 226:
+Edit Kevin's email, then click Verify evidence to see it name event 226.
+Open that email (click Kevin's Name spoofing alert) and the panel shows a red notice that it no longer matches what was recorded, and its timeline row is marked Tampered:
 
 ```powershell
 @'
@@ -448,7 +449,7 @@ Answers are at the end of this section.
 | 7 | Status docs, then optional Neon Postgres | direct commits to `main` |
 | 8 | Checkpoint 2 begins with a contract and the `Email` model | pull request 5 |
 | 9 | The dashboard restyled in a minimal, restrained style | pull request 6 |
-| 10 | Checkpoint 2 built: email digests, six phishing rules, seeded incidents, the email viewer | branch `sky/cp2-phishing` |
+| 10 | Checkpoint 2 built: email digests, six phishing rules, seeded incidents, the email viewer | pull request 7 |
 
 The thread to tell the judges: Checkpoint 1 built an investigation platform around one event stream and one chain.
 Checkpoint 2 does not rebuild any of it.

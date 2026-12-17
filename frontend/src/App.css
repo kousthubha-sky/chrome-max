@@ -503,6 +503,13 @@ select {
   scroll-margin-top: 16px;
 }
 
+.notice {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
 .headers {
   display: grid;
   grid-template-columns: 5rem minmax(0, 1fr);
