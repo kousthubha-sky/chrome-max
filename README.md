@@ -7,6 +7,8 @@ The routes exist and return data, but the detection rules, the evidence chain an
 
 Stack: Python FastAPI + SQLModel + SQLite backend, React (Vite) frontend.
 
+The full data, API and detection-rule contract is in `CLAUDE.md`.
+
 ## Run the backend
 
 Requires Python 3.11 or newer.
