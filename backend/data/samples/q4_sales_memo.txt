@@ -1,0 +1,16 @@
+CONFIDENTIAL - Dunder Mifflin Paper Company, Scranton Branch
+Q4 SALES STRATEGY MEMO
+To: Regional Sales Team
+From: Office of the Regional Manager
+
+Team, this memo covers our confidential Q4 sales numbers and the plan for next quarter. Please do not forward it outside the branch.
+
+Revenue was strong. We closed a big contract with the county school district, and Scranton also beat its target for premium copy paper. We require more warehouse space soon, because stock is nearly at capacity.
+
+In January we will begin a new pricing review. Sales reps should use the shared price list, and they must verify every quote before it goes to a client. Managers will assist the reps whenever a deal is hard to price.
+
+Our margins are usually healthy, but discounts are frequently too deep. The important point is that we cannot buy our way to growth. We should choose a few key clients and retain them, mainly through quick delivery.
+
+The data demonstrate that regional clients pay quickly when invoices are clear. We will try to build a simple reporting tool, and we hope to finish the first version before the holidays. We have sufficient budget for it, and perhaps we can add a dashboard later.
+
+Finally, we must end the year well. Please get approval for your final numbers from accounting by December 20, and do not discuss this memo with anyone outside the sales team.
