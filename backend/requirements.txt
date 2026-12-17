@@ -2,5 +2,7 @@ fastapi
 uvicorn
 sqlmodel
 python-multipart
+python-dotenv
+psycopg[binary]
 pytest
 httpx2

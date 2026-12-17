@@ -25,3 +25,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Keep the example file, ignore real secrets
+!.env.example
