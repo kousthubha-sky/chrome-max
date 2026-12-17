@@ -11,8 +11,10 @@ Our path is Path 1, Corporate Espionage: "Who leaked the data?".
 Someone is stealing Dunder Mifflin's confidential paper sales data.
 
 Checkpoint 1 asks for a digital forensic investigation system that can identify and investigate potential data leaks.
-Identify means spot the potential leaks. In our system that is the rules engine and its alerts.
-Investigate means dig into each leak and follow the evidence. In our system that is the employee timeline, the tamper-evident event chain and the document fingerprint.
+Identify means spot the potential leaks.
+In our system that is the rules engine and its alerts.
+Investigate means dig into each leak and follow the evidence.
+In our system that is the employee timeline, the tamper-evident event chain and the document fingerprint.
 Commit it means a working first version, pushed to GitHub.
 
 Four checkpoints exist in total, and the later ones are revealed later.
@@ -52,9 +54,12 @@ Frontend: `cd frontend`, `npm install`, `npm run dev`, on http://localhost:5173.
 Employee: `id` (str slug such as "dwight"), `name`, `role`, `clearance` (int 1 to 3).
 
 Event: `id` (int, assigned on insert), `ts`, `employee_id`, `kind`, `target`, `meta`, `prev_hash`, `hash`.
-`ts` must be timezone-aware UTC. SQLModel rejects naive datetimes. The API returns it as ISO 8601, for example `2026-12-14T17:45:00Z`.
+`ts` must be timezone-aware UTC.
+SQLModel rejects naive datetimes.
+The API returns it as ISO 8601, for example `2026-12-14T17:45:00Z`.
 `kind` is one of `login`, `file_open`, `download`, `email`, `usb_copy`.
-`meta` is a JSON string. Sizes are in bytes.
+`meta` is a JSON string.
+Sizes are in bytes.
 
 | kind | target | meta keys |
 | --- | --- | --- |
@@ -77,7 +82,8 @@ So seed code builds each event, sets `prev_hash`, sets `hash`, and only then add
 
 ## API contract
 
-Base URL http://localhost:8000. CORS is open for local dev.
+Base URL http://localhost:8000.
+CORS is open for local dev.
 
 | Route | Response |
 | --- | --- |
@@ -99,7 +105,8 @@ Rule names below are the exact strings stored in `Alert.rule`.
 
 Constants: company domain `dundermifflin.example`.
 Business hours are 07:00 up to 19:00 UTC, Monday to Friday.
-A big file is 1,000,000 bytes or more. A huge file is 10,000,000 bytes or more.
+A big file is 1,000,000 bytes or more.
+A huge file is 10,000,000 bytes or more.
 
 | Rule | Fires on | Score |
 | --- | --- | --- |
