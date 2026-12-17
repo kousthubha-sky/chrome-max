@@ -1,0 +1,75 @@
+# LeakHunt
+
+A digital forensic system that finds and investigates data leaks at a fictional paper company (Dunder Mifflin).
+
+This repo is the shared base the whole team branches from.
+The routes exist and return data, but the detection rules, the evidence chain and the fingerprinting are stubs.
+
+Stack: Python FastAPI + SQLModel + SQLite backend, React (Vite) frontend.
+
+## Run the backend
+
+Requires Python 3.11 or newer.
+Run from the repo root in PowerShell.
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+The API is now on http://localhost:8000 and the interactive docs are on http://localhost:8000/docs.
+If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Bypass` first.
+
+On startup the tables are created and seeded with 3 employees and 5 events.
+The SQLite file is `backend/leakhunt.db` and it is git-ignored.
+To reseed from scratch, stop the server and delete that file.
+
+## Run the frontend
+
+Requires Node 20 or newer.
+Run from the repo root, in a second terminal.
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The page is on http://localhost:5173 and fetches `/alerts` and `/employees` from http://localhost:8000.
+Start the backend first.
+Alerts stay empty until the rules in `backend/engine/rules.py` are implemented and `POST /scan` has been run.
+
+## API
+
+| Route | What it does | Status |
+| --- | --- | --- |
+| `GET /employees` | All employees | Done |
+| `GET /alerts` | All alerts, highest score first | Done |
+| `GET /employees/{id}/timeline` | One employee's events, oldest first (404 if unknown) | Done |
+| `POST /scan` | Runs `run_rules` over all events and replaces the stored alerts | Stub (no rules yet) |
+| `POST /fingerprint/identify` | Upload a leaked file, get `{employee_id, confidence}` | Stub |
+| `GET /evidence/verify` | Checks the event hash chain, returns `{valid, events}` | Stub |
+
+## Data contract
+
+The tables live in `backend/models.py`: `Employee`, `Event` and `Alert`.
+Event timestamps must be timezone-aware (UTC), because SQLModel rejects naive datetimes.
+Event `meta` is a JSON string holding `size`, `ip`, `device` or `domain`.
+Every event is chained: `prev_hash` is the previous event's `hash`, and the first event uses `GENESIS_HASH` from `backend/engine/chain.py`.
+
+## Who owns which files
+
+Only edit files you own.
+If you need a change in someone else's file, ask them or open a small PR.
+
+| Owner | Files |
+| --- | --- |
+| Teammate 1 (repo owner) | `backend/main.py`, `backend/engine/rules.py`, `backend/engine/chain.py` |
+| Teammate 2 | `backend/data/seed.py`, `backend/engine/fingerprint.py` |
+| Teammate 3 | `frontend/` |
+
+Shared files (`backend/models.py`, `backend/db.py`, `backend/requirements.txt`, `.gitignore`, this README) need agreement from all three before they change.
+`models.py` especially, because every other file depends on it.
