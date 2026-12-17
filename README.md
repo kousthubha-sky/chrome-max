@@ -8,6 +8,8 @@ Stack: Python FastAPI + SQLModel backend (SQLite by default, Neon Postgres throu
 
 The full data, API and detection-rule contract is in `CLAUDE.md`.
 Ready-to-paste prompts for the open work are in `TEAM_PROMPTS.md`.
+To understand how the whole system fits together, read `docs/SYSTEM_REVIEW.md`.
+To rehearse the demo and the judges' questions, use `docs/STUDY_GUIDE.md`.
 
 ## Status
 
