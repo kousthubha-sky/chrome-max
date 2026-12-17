@@ -1,4 +1,4 @@
-import { KIND_LABELS, RULE_LABELS, formatTime, metaDetails, windowAround } from '../lib.js'
+import { KIND_LABELS, RULE_LABELS, alertsByEvent, formatTime, metaDetails, windowAround } from '../lib.js'
 
 export default function Timeline({
   employee,
@@ -6,6 +6,7 @@ export default function Timeline({
   error,
   events,
   alert,
+  alerts = [],
   brokenEventId,
   showFull,
   onToggleFull,
@@ -19,6 +20,7 @@ export default function Timeline({
 
   const visible = alert && !showFull ? windowAround(events, alert.event_id) : events
   const canToggle = alert && (showFull || visible.length < events.length)
+  const firedOn = alertsByEvent(alerts)
 
   return (
     <>
@@ -38,6 +40,7 @@ export default function Timeline({
         {visible.map((event, index) => {
           const flagged = alert?.event_id === event.id
           const tampered = event.id === brokenEventId
+          const rules = firedOn.get(event.id) ?? []
           return (
             <li
               key={event.id}
@@ -72,7 +75,11 @@ export default function Timeline({
                 ))}
               </span>
               <span className="event-flags">
-                {flagged && <span className="flag" data-tone="alert">{RULE_LABELS[alert.rule] ?? alert.rule}</span>}
+                {rules.map((fired) => (
+                  <span className="flag" data-tone={flagged ? 'alert' : 'quiet'} key={fired.rule}>
+                    {RULE_LABELS[fired.rule] ?? fired.rule}
+                  </span>
+                ))}
                 {tampered && <span className="flag" data-tone="bad">Tampered</span>}
               </span>
             </li>

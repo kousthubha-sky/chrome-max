@@ -47,6 +47,17 @@ export function sortAlerts(alerts) {
   return [...alerts].sort((a, b) => b.score - a.score || a.id - b.id)
 }
 
+/** Event id -> the alerts that fired on it: highest score first, one per rule. */
+export function alertsByEvent(alerts) {
+  const byEvent = new Map()
+  for (const alert of sortAlerts(alerts)) {
+    const list = byEvent.get(alert.event_id) ?? []
+    if (!list.some((other) => other.rule === alert.rule)) list.push(alert)
+    byEvent.set(alert.event_id, list)
+  }
+  return byEvent
+}
+
 export function scoreTier(score) {
   if (score >= 80) return 'high'
   if (score >= 50) return 'medium'

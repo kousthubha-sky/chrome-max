@@ -3,6 +3,7 @@ import { test } from 'node:test'
 
 import {
   KIND_LABELS,
+  alertsByEvent,
   PHISHING_RULES,
   RULE_LABELS,
   flaggedFields,
@@ -84,4 +85,18 @@ test('flaggedFields maps alerts to the email parts they are about', () => {
 test('parseList only accepts a JSON list', () => {
   assert.deepEqual(parseList('[{"name": "a.pdf"}]'), [{ name: 'a.pdf' }])
   for (const bad of ['{"a": 1}', 'nope', '', undefined, 'null']) assert.deepEqual(parseList(bad), [])
+})
+
+test('alertsByEvent groups by event, highest score first, one per rule', () => {
+  const alerts = [
+    { id: 1, event_id: 7, rule: 'urgent_request', score: 50 },
+    { id: 2, event_id: 7, rule: 'lookalike_domain', score: 85 },
+    { id: 3, event_id: 7, rule: 'urgent_request', score: 50 },
+    { id: 4, event_id: 9, rule: 'after_hours_access', score: 55 },
+  ]
+  const byEvent = alertsByEvent(alerts)
+  assert.deepEqual(byEvent.get(7).map((a) => a.rule), ['lookalike_domain', 'urgent_request'])
+  assert.deepEqual(byEvent.get(9).map((a) => a.id), [4])
+  assert.equal(byEvent.get(8), undefined)
+  assert.equal(alertsByEvent([]).size, 0)
 })

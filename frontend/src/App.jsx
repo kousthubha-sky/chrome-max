@@ -187,6 +187,7 @@ export default function App() {
               error={timeline.error}
               events={timelineReady ? timeline.events : []}
               alert={selectedAlert}
+              alerts={alerts}
               brokenEventId={brokenEventId}
               showFull={showFull}
               onToggleFull={() => setShowFull((full) => !full)}

@@ -113,7 +113,7 @@ sequenceDiagram
 | `backend/engine/fingerprint.py` | `make_copy`, `identify` | 107 | `test_fingerprint.py` (50) |
 | `backend/data/seed.py` | The sample company and the planted leaks | 195 | `test_seed.py` (6) |
 | `backend/data/emails.py` | 24 received emails, three planted phishing incidents | 122 | `test_emails_seed.py` (7) |
-| `frontend/src` | Dashboard, API module, helpers, email viewer, styles | 1,333 | `lib.test.js` (11) |
+| `frontend/src` | Dashboard, API module, helpers, email viewer, styles | 1,333 | `lib.test.js` (12) |
 
 The backend source is 989 lines and its tests are 804 lines, so there is roughly one line of test for every 1.2 lines of code.
 
@@ -294,7 +294,7 @@ Ranked roughly by how much they matter for a real deployment.
    Real traffic would need tuning, and the six ordinary client emails that score 50 show the `external_email` rule is already noisy.
 5. **Live Postgres is untested.** The SQLite path is fully tested.
    The Neon path has unit tests for URL handling and a checked table definition, but no run against a real Postgres, and the chain depends on ids following insert order.
-6. **No browser-level testing.** The frontend has lint, a build, 11 unit tests on its helpers and a one-off server-side render of the new components, but no component or end-to-end tests, and nobody has looked at it in a browser yet.
+6. **No browser-level testing.** The frontend has lint, a build, 12 unit tests on its helpers and a one-off server-side render of the new components, but no component or end-to-end tests, and nobody has looked at it in a browser yet.
 7. **Tables are created, never migrated.** A schema change needs a manual drop and reseed.
 8. **Concurrent scans.** Two scans at once would race on replacing the alerts.
    Fine for a demo, not for production.

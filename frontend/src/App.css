@@ -458,6 +458,10 @@ select {
   color: var(--medium);
 }
 
+.flag[data-tone='quiet'] {
+  color: var(--muted);
+}
+
 .flag[data-tone='bad'] {
   color: var(--bad);
 }
