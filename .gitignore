@@ -26,5 +26,9 @@ Thumbs.db
 # Claude Code local settings
 .claude/settings.local.json
 
+# Team-internal notes, not part of the deliverable
+/CLAUDE.md
+/TEAM_PROMPTS.md
+
 # Keep the example file, ignore real secrets
 !.env.example

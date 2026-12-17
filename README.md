@@ -6,8 +6,6 @@ This repo is the shared base our team of four branches from.
 
 Stack: Python FastAPI + SQLModel backend (SQLite by default, Neon Postgres through `DATABASE_URL`), React (Vite) frontend.
 
-The full data, API and detection-rule contract is in `CLAUDE.md`.
-Ready-to-paste prompts for the open work are in `TEAM_PROMPTS.md`.
 To understand how the whole system fits together, read `docs/SYSTEM_REVIEW.md`.
 To rehearse the demo and the judges' questions, use `docs/STUDY_GUIDE.md`.
 
@@ -16,7 +14,7 @@ To rehearse the demo and the judges' questions, use `docs/STUDY_GUIDE.md`.
 Done:
 
 - Scaffold: FastAPI backend with all routes, React page that lists alerts and employees.
-- Team contract: models, API shapes, hash chain and the four detection rules, written down in `CLAUDE.md`.
+- Team contract: models, API shapes, hash chain and the detection rules, agreed up front so four people could build in parallel.
 - Engine: SHA-256 evidence chain with tamper detection, four pluggable leak rules, `POST /scan` and `GET /evidence/verify`.
 - Seed data: 12 Office employees, two weeks of events (297, including 24 received emails), a red herring (Dwight), three planted leaks (Jim, Ryan, Kevin) and three planted phishing incidents, all hashed into the chain.
 - Fingerprint: `make_copy` and `identify` trace a leaked document to one employee, even after copy-paste.
