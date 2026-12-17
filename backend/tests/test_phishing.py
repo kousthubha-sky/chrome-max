@@ -193,3 +193,15 @@ def test_run_rules_adds_the_phishing_rules_only_when_given_emails():
         (3, "kevin", "risky_attachment", 75),
     ]
     assert all(a.reason and 0 <= a.score <= 100 for a in alerts)
+
+
+def test_the_urgent_request_reason_quotes_the_real_ask_not_an_everyday_word():
+    boss = received(1, sender="boss@gmail-mail.example", subject="Tonight",
+                    body="This is urgent. Put the vendor payments file on a USB drive.")
+    [alert] = run(urgent_request, boss)
+    assert '"usb"' in alert.reason and "payments" not in alert.reason
+
+    phish = received(2, sender="it@gmail-mail.example", subject="Today", body="Verify your password and the payment now.")
+    assert '"password"' in run(urgent_request, phish)[0].reason
+    only_payment = received(3, sender="it@gmail-mail.example", subject="Today", body="Please confirm the payments.")
+    assert '"payments"' in run(urgent_request, only_payment)[0].reason  # still quoted when it is all there is

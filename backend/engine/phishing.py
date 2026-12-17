@@ -25,6 +25,9 @@ ASK_WORDS = re.compile(
     r"\b(wire|transfer|payments?|gift cards?|passwords?|log ?in|credentials|bank details|usb|send me)\b",
     re.IGNORECASE,
 )
+# The ask to quote in a reason when several match, strongest first. "payment" is last because it is
+# an everyday word (a file called vendor_payments is not the ask; the USB drive is).
+ASK_PRIORITY = ("password", "credential", "log in", "login", "gift card", "wire", "bank details", "usb", "send me", "transfer", "payment")
 RISKY_EXTENSIONS = {".exe", ".scr", ".js", ".vbs", ".bat", ".lnk", ".iso", ".docm", ".xlsm"}
 HOST_IN_TEXT = re.compile(r"(?:https?://)?((?:[a-z0-9-]+\.)+[a-z]{2,})", re.IGNORECASE)
 
@@ -179,11 +182,12 @@ def urgent_request(events: list[Event], emails: list[Email], employees: list[Emp
         if _is_company(_domain(email.sender_address)):
             return None
         text = f"{email.subject}\n{email.body}"
-        urgent, ask = URGENT_WORDS.search(text), ASK_WORDS.search(text)
-        if urgent and ask:
+        urgent, asks = URGENT_WORDS.search(text), [re.sub(r"\s+", " ", a.lower()) for a in ASK_WORDS.findall(text)]
+        if urgent and asks:
+            ask = next(a for term in ASK_PRIORITY for a in asks if a.startswith(term))
             return 50, (
                 f"{event.employee_id} received an email from {email.sender_address} that pressures them "
-                f'("{urgent.group(0).lower()}") and asks for something sensitive ("{ask.group(0).lower()}").'
+                f'("{urgent.group(0).lower()}") and asks for something sensitive ("{ask}").'
             )
         return None
 
