@@ -1,4 +1,4 @@
-// The only file that talks to the backend or reads mock data. Shapes follow CLAUDE.md.
+// The only file that talks to the backend or reads mock data. Shapes follow backend/models.py.
 import mockAlerts from './mock/alerts.json'
 import mockEmails from './mock/emails.json'
 import mockEmployees from './mock/employees.json'

@@ -2,7 +2,7 @@
 
 Each rule is one function, list[Event] -> list[Alert], registered in RULES.
 To add a rule: write the function and append it to RULES. Nothing else changes.
-The rule names, thresholds and scores are documented in CLAUDE.md.
+The rule names, thresholds and scores are defined in the rule functions below.
 """
 
 import json

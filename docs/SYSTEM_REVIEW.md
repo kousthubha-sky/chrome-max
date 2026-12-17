@@ -47,7 +47,7 @@ flowchart LR
 
 Three ideas hold the design together:
 
-1. **One shared contract.** `backend/models.py` and `CLAUDE.md` define the tables, the API shapes and the rule scores, so four people could build in parallel without meeting.
+1. **One shared contract.** `backend/models.py`, the API table in the README and the rule constants in `rules.py` fixed the tables, the API shapes and the rule scores up front, so four people could build in parallel without meeting.
 2. **Everything is an event.** Logins, file opens, downloads, emails and USB copies are all rows in one `Event` table.
    Rules, the timeline and the chain all work on that single stream.
 3. **Evidence is chained.** Each event stores a hash of itself and the previous event, so changing history leaves a visible break.
@@ -263,8 +263,8 @@ Everything else is deliberately flat.
 | --- | --- |
 | Add a leak rule | one function and one line in `RULES` in `rules.py`, one test, optionally a label in `lib.js` |
 | Add a phishing rule | one function and one line in `PHISHING_RULES` in `phishing.py`, one test, a label in `lib.js` (and a field mapping there if it should highlight part of the email) |
-| Change a threshold | a constant at the top of `rules.py`, the table in `CLAUDE.md`, the tests |
-| Add an event kind | `EVENT_KINDS` in `models.py`, the contract table, a label in `lib.js` |
+| Change a threshold | a constant at the top of `rules.py`, the tests |
+| Add an event kind | `EVENT_KINDS` in `models.py`, the data contract in the README, a label in `lib.js` |
 | Add a fingerprint word pair | append to `WORD_PAIRS` (never reorder, or old copies stop matching) |
 | Change which fields are hashed | `chain.py`, then reseed, because every stored hash becomes invalid |
 | Move to Neon | set `DATABASE_URL`, nothing else |
@@ -280,7 +280,7 @@ Everything else is deliberately flat.
 | Significance-based confidence | an honest number instead of a made-up one | needs enough word pairs in the sample |
 | UTC everywhere, timezone-aware | no timezone bugs, stable hashes | business hours are fixed to UTC |
 | SQLite by default, Neon optional | zero setup for the team | two database paths to keep working |
-| Contract-first (`CLAUDE.md`) | four people, almost no merge conflicts | the document must be kept true |
+| Contract-first (models and API shapes agreed up front) | four people, almost no merge conflicts | the agreed shapes must be kept true |
 | Mock mode in the frontend | frontend work never waits for the backend | mock data must be regenerated if the contract changes |
 
 ## 11. Risks and limits

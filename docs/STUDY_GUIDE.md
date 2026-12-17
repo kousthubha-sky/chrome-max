@@ -290,7 +290,7 @@ It makes a scan repeatable: running it twice never doubles the alerts.
 The cost is that alert ids change each time.
 
 **23. How did four people build this in parallel?**
-We wrote a contract first (`CLAUDE.md`) with the models, API shapes and rule scores, then each person worked on separate files.
+We agreed a contract first, covering the models, API shapes and rule scores, then each person worked on separate files.
 We merged through pull requests with almost no conflicts.
 
 ### Frontend
@@ -441,7 +441,7 @@ Answers are at the end of this section.
 | Step | What was added | Where to point |
 | --- | --- | --- |
 | 1 | Scaffold: FastAPI, models, stubs, a plain React page | commit "Initial scaffold" |
-| 2 | The team contract (`CLAUDE.md`) and ready-made prompts for teammates | the contract commits on `main` |
+| 2 | The team contract (models, API shapes, rule scores) and ready-made prompts for teammates | the contract commits on `main` |
 | 3 | The engine: hash chain, four rules, tests | pull request 1 |
 | 4 | The sample company: 12 people, two weeks of events, three leaks and a decoy | pull request 2 |
 | 5 | The fingerprint: invisible mark plus word choices | pull request 3 |

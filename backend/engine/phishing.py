@@ -5,7 +5,7 @@ These rules also need the email content and the employee list, so each takes
 (events, emails, employees). Only `email_received` events that have an Email row are examined.
 
 Alert.employee_id is the recipient, Alert.event_id is the received-email event, and the reason names
-the sender. Rule names, thresholds and scores are documented in CLAUDE.md.
+the sender. Rule names, thresholds and scores are defined in the rule functions below.
 """
 
 import ipaddress

@@ -1,6 +1,6 @@
 # LeakHunt frontend
 
-React (Vite, plain JavaScript). The API contract is in `../CLAUDE.md`.
+React (Vite, plain JavaScript). The API routes are listed in the root `README.md`, and the response shapes are in `../backend/models.py`.
 
 ## Commands
 
