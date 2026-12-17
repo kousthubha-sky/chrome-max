@@ -385,7 +385,8 @@ The commit-history story
 | 5 | The fingerprint: invisible mark plus word choices | pull request 3 |
 | 6 | The dashboard: alerts, timeline, file drop, verify, mock mode | pull request 4 |
 | 7 | Status docs, then optional Neon Postgres | direct commits to `main` |
-| 8 | Checkpoint 2 begins with a contract and the `Email` model | branch `sky/cp2-contract` |
+| 8 | Checkpoint 2 begins with a contract and the `Email` model | pull request 5 |
+| 9 | The dashboard restyled in a minimal, restrained style | pull request 6 |
 
 The thread to tell the judges: Checkpoint 1 built an investigation platform around one event stream and one chain.
 Checkpoint 2 does not rebuild any of it.

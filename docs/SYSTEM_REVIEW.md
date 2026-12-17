@@ -287,7 +287,7 @@ Ranked roughly by how much they matter for a real deployment.
 Checkpoint 2 design review (not built yet)
 
 Checkpoint 2 asks for detection of suspicious emails and impersonation attempts, extending Checkpoint 1.
-The full contract is in `CLAUDE.md`, and the `Email` model and the `email_received` event kind already exist on branch `sky/cp2-contract`.
+The full contract is in `CLAUDE.md`, and the `Email` model and the `email_received` event kind are already in `models.py` on `main`.
 
 **The approach.** Received emails become events in the same chain, each with an `Email` row holding sender, reply-to, subject, body, links and attachments.
 Six new rules read those rows: `display_name_spoof`, `lookalike_domain`, `reply_to_mismatch`, `suspicious_link`, `urgent_request` and `risky_attachment`.
