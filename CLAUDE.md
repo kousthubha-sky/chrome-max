@@ -134,8 +134,7 @@ Normal staff activity should score 50 or lower, so that planted leaks (70 and up
 
 ## Checkpoint 2 contract (phishing and impersonation)
 
-Status: the `Email` model and the `email_received` kind already exist in `backend/models.py`.
-Everything else in this section is the agreed design and is not built yet.
+Status: built. The `Email` model, `hash_email` and the evidence check, `engine/phishing.py`, `GET /emails/{event_id}`, the seed emails and the dashboard's email viewer all exist and match this section.
 CP1 behaviour must not change: every CP1 test keeps passing and CP1 rules keep their names and scores.
 
 ### Data
@@ -171,7 +170,7 @@ Rule names below are the exact strings stored in `Alert.rule`.
 
 Constants: company domain `dundermifflin.example`.
 An outside sender is one whose domain is neither the company domain nor a subdomain of it.
-A lookalike domain is an outside domain that is within edit distance 2 of the company domain, or that contains `dundermifflin` or `dunder-mifflin`.
+A lookalike domain is an outside domain whose last two labels are within edit distance 2 of the company domain, or that contains `dundermifflin` or `dunder-mifflin`.
 
 | Rule | Fires on | Score |
 | --- | --- | --- |
@@ -179,7 +178,7 @@ A lookalike domain is an outside domain that is within edit distance 2 of the co
 | `lookalike_domain` | a sender on a lookalike domain | 85 |
 | `reply_to_mismatch` | a `reply_to` whose domain differs from the sender's domain | 60 |
 | `suspicious_link` | a link whose shown text names a different domain than its `href`, or an `href` that is a bare IP address or a lookalike domain | 70 |
-| `urgent_request` | an outside sender, with urgency wording (urgent, immediately, asap, today, right away, tonight) and an ask for money, credentials or files (wire, transfer, payment, gift card, password, login, usb, send me the files) | 50 |
+| `urgent_request` | an outside sender, with urgency wording (urgent, immediately, asap, today, right away, tonight) and an ask for money, credentials or files (wire, transfer, payment, gift card, password, login, usb, send me) | 50 |
 | `risky_attachment` | an outside sender with an attachment ending in `.exe`, `.scr`, `.js`, `.vbs`, `.bat`, `.lnk`, `.iso`, `.docm` or `.xlsm`, or with a double extension such as `.pdf.exe` | 75 |
 
 Legitimate mail (colleagues, vendors with plain links and ordinary attachments) must raise no alert at all, or at most a 50.
