@@ -120,18 +120,3 @@ The tables live in `backend/models.py`: `Employee`, `Event` and `Alert`.
 Event timestamps must be timezone-aware (UTC), because SQLModel rejects naive datetimes.
 Event `meta` is a JSON string holding `size`, `ip`, `device`, `domain` or, for received emails, `content_sha256`.
 Every event is chained: `prev_hash` is the previous event's `hash`, and the first event uses `GENESIS_HASH` from `backend/engine/chain.py`.
-
-## Who owns which files
-
-Only edit files you own.
-If you need a change in someone else's file, ask them or open a small PR.
-
-| Owner | Files |
-| --- | --- |
-| Teammate 1 (repo owner) | `backend/main.py`, `backend/engine/rules.py`, `backend/engine/chain.py` |
-| Teammate 2 | `backend/data/seed.py`, `backend/engine/fingerprint.py` |
-| Teammate 3 | `frontend/` |
-| Teammate 4 | No files assigned yet. Takes a slice of the open work in Status above. |
-
-Shared files (`backend/models.py`, `backend/db.py`, `backend/requirements.txt`, `.gitignore`, this README) need agreement from all four of us before they change.
-`models.py` especially, because every other file depends on it.
