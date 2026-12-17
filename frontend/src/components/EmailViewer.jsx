@@ -1,13 +1,23 @@
+import { useEffect, useRef } from 'react'
+
 import { RULE_LABELS, flaggedFields, formatSize, parseList } from '../lib.js'
 
 // Emails are untrusted content. Everything here is rendered as plain text, and links are shown
 // but never made clickable, so opening a phishing email in the dashboard cannot be dangerous.
-export default function EmailViewer({ status, email, error, alerts, onClose }) {
+export default function EmailViewer({ eventId, status, email, error, alerts, onClose }) {
+  const panel = useRef(null)
   const flagged = flaggedFields(alerts)
   const mark = (field) => flagged.has(field) || undefined
 
+  // The panel sits below the timeline, so bring it into view when an email finishes loading.
+  useEffect(() => {
+    if (status !== 'ready') return
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    panel.current?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' })
+  }, [eventId, status])
+
   return (
-    <section className="panel email" aria-labelledby="email-title">
+    <section ref={panel} className="panel email" aria-labelledby="email-title">
       <div className="panel-head">
         <h2 id="email-title">Received email</h2>
         <button type="button" className="btn btn-small" onClick={onClose}>

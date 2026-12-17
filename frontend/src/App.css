@@ -380,7 +380,7 @@ select {
 
 .event {
   display: grid;
-  grid-template-columns: 8.25rem 6rem minmax(0, 1fr) auto;
+  grid-template-columns: 8.25rem 6rem minmax(0, 1fr);
   align-items: baseline;
   gap: 4px 12px;
   padding: 8px 10px;
@@ -425,11 +425,16 @@ select {
   font-size: 12px;
 }
 
+/* Flags sit under the address, so a long address never gets squeezed into breaking mid-word. */
 .event-flags {
   display: flex;
+  grid-column: 3;
   flex-wrap: wrap;
   gap: 4px 10px;
-  justify-content: flex-end;
+}
+
+.event-flags:empty {
+  display: none;
 }
 
 .flag {
@@ -488,6 +493,10 @@ select {
   .link-button:hover {
     text-decoration-color: var(--text);
   }
+}
+
+.email {
+  scroll-margin-top: 16px;
 }
 
 .headers {
@@ -644,7 +653,7 @@ select {
   }
 
   .event-flags {
-    justify-content: flex-start;
+    grid-column: auto;
   }
 }
 

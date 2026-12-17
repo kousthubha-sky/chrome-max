@@ -197,6 +197,7 @@ export default function App() {
 
           {openEmailId != null && (
             <EmailViewer
+              eventId={openEmailId}
               status={emailStatus}
               email={emailReady ? emailData.email : null}
               error={emailData.error}
