@@ -1,18 +1,7 @@
 import pytest
-from fastapi.testclient import TestClient
 
-from db import get_session
 from helpers import at, chained, ev
-from main import app
 from models import Employee, Event
-
-
-@pytest.fixture
-def client(session):
-    """TestClient on an in-memory database. Used without `with`, so the real startup (file DB, seed) never runs."""
-    app.dependency_overrides[get_session] = lambda: session
-    yield TestClient(app)
-    app.dependency_overrides.clear()
 
 
 @pytest.fixture
