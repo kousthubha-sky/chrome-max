@@ -108,7 +108,7 @@ sequenceDiagram
 | `backend/models.py` | The 4 tables and the event kinds | 43 | `test_models.py` (3) |
 | `backend/db.py` | Choosing SQLite or Postgres, sessions | 37 | `test_db.py` (6) |
 | `backend/engine/rules.py` | The 4 leak rules and `run_rules` | 161 | `test_rules.py` (12) |
-| `backend/engine/phishing.py` | The 6 phishing and impersonation rules | 162 | `test_phishing.py` (10) |
+| `backend/engine/phishing.py` | The 6 phishing and impersonation rules | 162 | `test_phishing.py` (11) |
 | `backend/engine/chain.py` | Event hash chain, email digests, the evidence check | 97 | `test_chain.py` (14) |
 | `backend/engine/fingerprint.py` | `make_copy`, `identify` | 107 | `test_fingerprint.py` (50) |
 | `backend/data/seed.py` | The sample company and the planted leaks | 195 | `test_seed.py` (6) |
@@ -347,7 +347,7 @@ cd frontend; npm run lint; npm test; npm run build
 
 Then check by hand:
 
-- [ ] `python -m pytest` reports 115 passed with no warnings.
+- [ ] `python -m pytest` reports 116 passed with no warnings.
 - [ ] A fresh start seeds 12 employees and `/evidence/verify` says 297 events intact.
 - [ ] Run scan creates 36 alerts, with Ryan's 90 on top, then four 85s (Kevin, Jim, and the lookalike phish to Pam and Andy).
 - [ ] Editing one event in the database makes Verify evidence name that event.

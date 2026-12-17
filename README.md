@@ -22,7 +22,7 @@ Done:
 - Fingerprint: `make_copy` and `identify` trace a leaked document to one employee, even after copy-paste.
 - Dashboard: alerts sorted by score, a timeline around the selected alert, a file-drop panel for the fingerprint, a verify evidence button and a scan button, with a mock mode for working without the backend.
 - Checkpoint 2, phishing and impersonation: six rules (name spoofing, lookalike domains, reply-to mismatch, deceptive links, urgent requests, risky attachments), email content sealed into the evidence chain, `GET /emails/{event_id}`, and an email viewer in the dashboard that highlights what was flagged.
-- Tests: 115 backend tests (`python -m pytest`) and 11 frontend unit tests (`npm test`).
+- Tests: 116 backend tests (`python -m pytest`) and 11 frontend unit tests (`npm test`).
 
 Next:
 

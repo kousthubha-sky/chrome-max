@@ -32,7 +32,7 @@ Checkpoint 2 adds a fifth job: it reads received emails, flags phishing and impe
 | Chain | SHA-256, first event links to 64 zeros |
 | Fingerprint | 24-bit invisible mark plus 26 word pairs |
 | Fingerprint false-alarm limit | 1%, measured 0.27% on random text |
-| Tests | 115 backend, 11 frontend |
+| Tests | 116 backend, 11 frontend |
 
 ## 3. One leak, traced end to end (Jim)
 
@@ -310,7 +310,7 @@ After that, the status docs and Neon support, then Checkpoint 2: a contract firs
 Each step is a merge you can inspect.
 
 **27. How do you know it works?**
-115 backend tests and 11 frontend tests, lint and a build on every change, and a real startup check on the merged code: 12 employees, a valid 297-event chain with 24 sealed emails, and 36 alerts with the planted leaks and incidents on top.
+116 backend tests and 11 frontend tests, lint and a build on every change, and a real startup check on the merged code: 12 employees, a valid 297-event chain with 24 sealed emails, and 36 alerts with the planted leaks and incidents on top.
 
 ### Checkpoint 2
 
