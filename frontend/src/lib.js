@@ -6,6 +6,7 @@ export const KIND_LABELS = {
   download: 'Download',
   email: 'Email',
   usb_copy: 'USB copy',
+  email_received: 'Email received',
 }
 
 export const RULE_LABELS = {
@@ -13,6 +14,32 @@ export const RULE_LABELS = {
   bulk_download: 'Bulk download',
   usb_after_download: 'USB after download',
   external_email: 'External email',
+  display_name_spoof: 'Name spoofing',
+  lookalike_domain: 'Lookalike domain',
+  reply_to_mismatch: 'Reply-to mismatch',
+  suspicious_link: 'Suspicious link',
+  urgent_request: 'Urgent request',
+  risky_attachment: 'Risky attachment',
+}
+
+// Alerts from these rules are about the content of a received email.
+export const PHISHING_RULES = new Set([
+  'display_name_spoof',
+  'lookalike_domain',
+  'reply_to_mismatch',
+  'suspicious_link',
+  'urgent_request',
+  'risky_attachment',
+])
+
+// Which part of an email each phishing rule is about, so the viewer can highlight it.
+const RULE_FIELD = {
+  display_name_spoof: 'from',
+  lookalike_domain: 'from',
+  reply_to_mismatch: 'replyTo',
+  suspicious_link: 'links',
+  urgent_request: 'body',
+  risky_attachment: 'attachments',
 }
 
 /** Highest score first, ties by id. Never trust the order the API sends. */
@@ -79,4 +106,19 @@ export function windowAround(events, eventId, radius = 5) {
 
 export function formatConfidence(confidence) {
   return confidence >= 0.995 ? '99%+' : `${Math.round(confidence * 100)}%`
+}
+
+/** The set of email fields ('from', 'replyTo', 'links', 'body', 'attachments') that these alerts point at. */
+export function flaggedFields(alerts) {
+  return new Set(alerts.map((alert) => RULE_FIELD[alert.rule]).filter(Boolean))
+}
+
+/** Email.links and Email.attachments arrive as JSON strings. Returns a list, or [] if it is not one. */
+export function parseList(text) {
+  try {
+    const value = JSON.parse(text)
+    return Array.isArray(value) ? value : []
+  } catch {
+    return []
+  }
 }

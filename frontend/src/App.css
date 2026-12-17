@@ -464,6 +464,89 @@ select {
   }
 }
 
+/* received email */
+
+.link-button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color 120ms ease;
+}
+
+.link-button[aria-pressed='true'] {
+  text-decoration-color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-button:hover {
+    text-decoration-color: var(--text);
+  }
+}
+
+.headers {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.headers dt {
+  color: var(--muted);
+}
+
+.headers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.email-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.email-part h3,
+.why h3 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.email-part ul,
+.why ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.email-part code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.why {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.email [data-flagged] {
+  margin: 0 -8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--flag-bg);
+}
+
 /* fingerprint */
 
 .drop {

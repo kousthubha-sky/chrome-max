@@ -1,6 +1,17 @@
 import { KIND_LABELS, RULE_LABELS, formatTime, metaDetails, windowAround } from '../lib.js'
 
-export default function Timeline({ employee, status, error, events, alert, brokenEventId, showFull, onToggleFull }) {
+export default function Timeline({
+  employee,
+  status,
+  error,
+  events,
+  alert,
+  brokenEventId,
+  showFull,
+  onToggleFull,
+  openEmailId,
+  onOpenEmail,
+}) {
   if (!employee) return <p className="empty">Select an alert, or pick an employee, to see what they did.</p>
   if (status === 'loading') return <p className="empty">Loading timeline...</p>
   if (status === 'error') return <p className="error" role="alert">{error}</p>
@@ -44,6 +55,16 @@ export default function Timeline({ employee, status, error, events, alert, broke
               </span>
               <span className="event-body">
                 <code className="target">{event.target}</code>
+                {event.kind === 'email_received' && (
+                  <button
+                    type="button"
+                    className="link-button"
+                    aria-pressed={openEmailId === event.id}
+                    onClick={() => onOpenEmail(openEmailId === event.id ? null : event.id)}
+                  >
+                    {openEmailId === event.id ? 'Hide email' : 'Open email'}
+                  </button>
+                )}
                 {metaDetails(event).map(([label, value]) => (
                   <span className="chip" key={label}>
                     {label} {value}

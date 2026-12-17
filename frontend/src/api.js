@@ -1,5 +1,6 @@
 // The only file that talks to the backend or reads mock data. Shapes follow CLAUDE.md.
 import mockAlerts from './mock/alerts.json'
+import mockEmails from './mock/emails.json'
 import mockEmployees from './mock/employees.json'
 import mockTimelines from './mock/timelines.json'
 
@@ -37,6 +38,14 @@ export async function getTimeline(employeeId) {
   if (!USE_MOCK) return call(`/employees/${encodeURIComponent(employeeId)}/timeline`)
   await pause()
   return mockTimelines[employeeId] ?? []
+}
+
+export async function getEmail(eventId) {
+  if (!USE_MOCK) return call(`/emails/${encodeURIComponent(eventId)}`)
+  await pause()
+  const email = mockEmails[String(eventId)]
+  if (!email) throw new Error(`GET /emails/${eventId} failed (HTTP 404)`)
+  return email
 }
 
 export async function runScan() {
