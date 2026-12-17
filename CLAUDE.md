@@ -132,9 +132,10 @@ If you need a change in someone else's file, ask the owner.
 | Sky | `backend/main.py`, `backend/engine/rules.py`, `backend/engine/chain.py` | `sky/engine` |
 | Teammate 2 | `backend/data/seed.py`, `backend/engine/fingerprint.py` | `t2/data` |
 | Teammate 3 | everything under `frontend/` | `t3/frontend` |
+| Teammate 4 | no files assigned yet, takes a slice of the open work | `t4/<topic>` |
 
 Shared files are `backend/models.py`, `backend/db.py`, `backend/requirements.txt`, `.gitignore`, `README.md` and this file.
-Change them only after agreeing with all three of us.
+Change them only after agreeing with all four of us.
 
 ## Git habits
 

@@ -2,13 +2,27 @@
 
 A digital forensic system that finds and investigates data leaks at a fictional paper company (Dunder Mifflin).
 
-This repo is the shared base the whole team branches from.
-The routes, the detection rules and the evidence chain work.
-Only the fingerprinting is still a stub.
+This repo is the shared base our team of four branches from.
 
 Stack: Python FastAPI + SQLModel + SQLite backend, React (Vite) frontend.
 
 The full data, API and detection-rule contract is in `CLAUDE.md`.
+Ready-to-paste prompts for the open work are in `TEAM_PROMPTS.md`.
+
+## Status
+
+Done:
+
+- Scaffold: FastAPI backend with all routes, React page that lists alerts and employees.
+- Team contract: models, API shapes, hash chain and the four detection rules, written down in `CLAUDE.md`.
+- Engine: SHA-256 evidence chain with tamper detection, four pluggable rules, `POST /scan`, `GET /evidence/verify`, and 23 backend tests.
+
+Next (Checkpoint 1):
+
+1. Seed data in `backend/data/seed.py`: 12 Office employees, two weeks of events, three planted leaks the rules can catch, all hashed into the chain.
+2. Fingerprint in `backend/engine/fingerprint.py`: `make_copy` and `identify`, so a leaked document points back to one employee even after copy-paste.
+3. Frontend in `frontend/`: alerts sorted by score, a timeline around the selected alert, a file-drop panel for the fingerprint, and a verify evidence button.
+4. Wrap-up: run the whole thing end to end, keep everything pushed to GitHub, and share the repo with the coordinators through the form.
 
 ## Run the backend
 
@@ -83,6 +97,7 @@ If you need a change in someone else's file, ask them or open a small PR.
 | Teammate 1 (repo owner) | `backend/main.py`, `backend/engine/rules.py`, `backend/engine/chain.py` |
 | Teammate 2 | `backend/data/seed.py`, `backend/engine/fingerprint.py` |
 | Teammate 3 | `frontend/` |
+| Teammate 4 | No files assigned yet. Takes a slice of the open work in Status above. |
 
-Shared files (`backend/models.py`, `backend/db.py`, `backend/requirements.txt`, `.gitignore`, this README) need agreement from all three before they change.
+Shared files (`backend/models.py`, `backend/db.py`, `backend/requirements.txt`, `.gitignore`, this README) need agreement from all four of us before they change.
 `models.py` especially, because every other file depends on it.
