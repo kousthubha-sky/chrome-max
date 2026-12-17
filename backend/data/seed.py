@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from sqlmodel import Session, select
 
+from data.emails import build_received_emails
 from engine.chain import GENESIS_HASH, hash_event
 from models import Employee, Event
 
@@ -200,10 +201,20 @@ def seed(session: Session) -> None:
     if session.exec(select(Employee)).first():
         return
     session.add_all([Employee(**fields) for fields in EMPLOYEES])
+
+    # Received emails join the same chronological list, so one chain covers everything.
+    received = build_received_emails()
+    events = sorted(_build_events() + [event for event, _ in received], key=lambda e: e.ts)  # stable sort
+
     prev_hash = GENESIS_HASH
-    for event in _build_events():
+    for event in events:
         event.prev_hash = prev_hash
         event.hash = hash_event(event, prev_hash)
         session.add(event)
         prev_hash = event.hash
+    session.flush()  # assigns the event ids
+
+    for event, email in received:
+        email.event_id = event.id
+        session.add(email)
     session.commit()

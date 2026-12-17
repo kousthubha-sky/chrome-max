@@ -1,0 +1,74 @@
+{
+  "13": {
+    "sender_name": "Staples Supply",
+    "sender_address": "orders@staples-supply.example",
+    "reply_to": "",
+    "recipient_address": "pam@dundermifflin.example",
+    "subject": "Order S-20931 has shipped",
+    "body": "Your order has shipped and should arrive on Thursday.",
+    "links": "[{\"text\": \"Track your order\", \"href\": \"https://staples-supply.example/track/S-20931\"}]",
+    "attachments": "[]",
+    "id": 1,
+    "event_id": 13
+  },
+  "15": {
+    "sender_name": "Pam Beesly",
+    "sender_address": "pam@dundermifflin.example",
+    "reply_to": "",
+    "recipient_address": "jim@dundermifflin.example",
+    "subject": "Printer fixed",
+    "body": "The second floor printer is working again. Thank you for your patience.",
+    "links": "[]",
+    "attachments": "[]",
+    "id": 2,
+    "event_id": 15
+  },
+  "20": {
+    "sender_name": "Paper Industry Weekly",
+    "sender_address": "news@paperweekly.example",
+    "reply_to": "",
+    "recipient_address": "michael@dundermifflin.example",
+    "subject": "This week in paper",
+    "body": "Recycled stock demand is up again this quarter.",
+    "links": "[{\"text\": \"Read the full story\", \"href\": \"https://paperweekly.example/stories/412\"}]",
+    "attachments": "[]",
+    "id": 3,
+    "event_id": 20
+  },
+  "21": {
+    "sender_name": "IT Helpdesk",
+    "sender_address": "support@dundermifflln.example",
+    "reply_to": "",
+    "recipient_address": "pam@dundermifflin.example",
+    "subject": "Your mailbox will be disabled today",
+    "body": "Your mailbox storage is full and your account will be disabled today. Verify your password immediately to keep access.",
+    "links": "[{\"text\": \"https://dundermifflin.example/mail-reset\", \"href\": \"http://dundermifflln-login.example/reset\"}]",
+    "attachments": "[]",
+    "id": 4,
+    "event_id": 21
+  },
+  "42": {
+    "sender_name": "Michael Scott",
+    "sender_address": "michael.scott.dm@gmail-mail.example",
+    "reply_to": "",
+    "recipient_address": "kevin@dundermifflin.example",
+    "subject": "Need the Q4 finance files tonight - keep this between us",
+    "body": "Kevin, I need the Q4 finance files tonight and I cannot ask Angela, she will question it. Please put the budget, expenses, vendor payments, ledger, payroll and margins files on a USB drive and leave it on my desk before 8pm. This is urgent. Do not mention it to anyone. - Michael",
+    "links": "[]",
+    "attachments": "[]",
+    "id": 5,
+    "event_id": 42
+  },
+  "53": {
+    "sender_name": "Hammermill Accounts",
+    "sender_address": "billing@hammermill-paper.example",
+    "reply_to": "collections@hammermill-pay.example",
+    "recipient_address": "angela@dundermifflin.example",
+    "subject": "Invoice 4471 - payment details updated",
+    "body": "Please find invoice 4471 attached. Our bank details have changed, so please use the attached form.",
+    "links": "[]",
+    "attachments": "[{\"name\": \"Invoice_4471.pdf.exe\", \"size\": 48213}]",
+    "id": 6,
+    "event_id": 53
+  }
+}

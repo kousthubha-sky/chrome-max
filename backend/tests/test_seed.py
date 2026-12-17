@@ -19,6 +19,7 @@ META_KEYS = {
     "download": {"size", "ip"},
     "email": {"size", "domain"},
     "usb_copy": {"size", "device"},
+    "email_received": {"size", "domain", "content_sha256"},
 }
 
 

@@ -21,14 +21,24 @@
       "hash": "e97dcd0db74aded5e38cbe3f9e4a03110677dad12a63d079973afcb86d821902"
     },
     {
-      "id": 18,
+      "id": 20,
+      "ts": "2026-12-15T09:30:00Z",
+      "employee_id": "michael",
+      "kind": "email_received",
+      "target": "news@paperweekly.example",
+      "meta": "{\"size\": 647, \"domain\": \"paperweekly.example\", \"content_sha256\": \"b5aef5bbbbf9a260df73575ed9523fdd487cbbd0d219724671a96a72cac3c75c\"}",
+      "prev_hash": "e1b2aec48b1d4c058be8ae3865df5146b1591f652aa487eb0ff6137d094927ae",
+      "hash": "46468baf9d47834f36f31131ecb6573efdf3875f777635827e06bfcbe20967d4"
+    },
+    {
+      "id": 22,
       "ts": "2026-12-15T11:00:00Z",
       "employee_id": "michael",
       "kind": "email",
       "target": "jan@dundermifflin.example",
       "meta": "{\"size\": 20000, \"domain\": \"dundermifflin.example\"}",
-      "prev_hash": "3a56ec0610ae25548df27df6c88b58c33ce71e279b513094ba89f3f72a60410c",
-      "hash": "4fc22769473cdb12a6467d25a0297e4d1f9acf2710e8622aec3f7c6a2ec66bc7"
+      "prev_hash": "fedc24667194898959e0058c6c7aad6bb12ac8f3c63061dad4ba5f5a08c6af36",
+      "hash": "be15b6ad27617c282102e9ef68a658ba98ff640601a376c136e0d5acd65f739c"
     }
   ],
   "dwight": [
@@ -43,44 +53,44 @@
       "hash": "02dd8e861f1168d40d3a767778469c55ec804ef4cd6bca8ec5416ee31aa6b61c"
     },
     {
-      "id": 14,
+      "id": 16,
       "ts": "2026-12-15T06:40:00Z",
       "employee_id": "dwight",
       "kind": "login",
       "target": "ws-dwight",
       "meta": "{\"ip\": \"10.0.0.12\", \"device\": \"WS-DWIGHT\"}",
-      "prev_hash": "bd1c053fdb6633f8a087c77938cb20e692d7eb98ccfefa52ab15d4a01fae6b83",
-      "hash": "0dc6c74af7189114baca4995e9f84c820024a1bb59d71fa01048be3adf0339bf"
+      "prev_hash": "934442e07000e43e3df25831798ae4b69655ee4bb77a8fe0e29e1a7b6926a088",
+      "hash": "693489d1a9515ae697ee197d4db4b485cc357bdef18cdc3ad84254b441e734bb"
     },
     {
-      "id": 29,
+      "id": 33,
       "ts": "2026-12-16T20:10:00Z",
       "employee_id": "dwight",
       "kind": "file_open",
       "target": "sales/leads.xlsx",
       "meta": "{\"size\": 96000, \"ip\": \"10.0.0.12\"}",
-      "prev_hash": "7cfdf29603a009c888effbda67c9fb6be260ef464ed85f7fea12eb9a5880c12e",
-      "hash": "6d18585e4c331bc2080d2e7d3cacfe7ea682009351f9464ae535b6e1c85ca680"
+      "prev_hash": "53b6e137fc2e6bb73c74bb5e37661a08a574d8cabd451e71bcb50ab2d5e57178",
+      "hash": "9d5566759b7ed644512a68610a489e6c0aa06a5ee73730e942e74d57cff97831"
     },
     {
-      "id": 30,
+      "id": 34,
       "ts": "2026-12-17T05:55:00Z",
       "employee_id": "dwight",
       "kind": "login",
       "target": "ws-dwight",
       "meta": "{\"ip\": \"10.0.0.12\", \"device\": \"WS-DWIGHT\"}",
-      "prev_hash": "6d18585e4c331bc2080d2e7d3cacfe7ea682009351f9464ae535b6e1c85ca680",
-      "hash": "1d63a97ea8ae70cfd76948b0e391928eb94530f2e6b9127060bebd31d46e6c82"
+      "prev_hash": "9d5566759b7ed644512a68610a489e6c0aa06a5ee73730e942e74d57cff97831",
+      "hash": "dec4fe182918fc89d529468293ba26eb72842e17eee19b9168f5d65f7165f220"
     },
     {
-      "id": 34,
+      "id": 38,
       "ts": "2026-12-17T09:00:00Z",
       "employee_id": "dwight",
       "kind": "email",
       "target": "michael@dundermifflin.example",
       "meta": "{\"size\": 22000, \"domain\": \"dundermifflin.example\"}",
-      "prev_hash": "3db8ac01662346f7763434aee6971a680853bc9524dabf1018bce42496ec91bd",
-      "hash": "0e19cec79a70a77f25f5d796abebf36ecb713c0730fc01b36f1f1cbff77a1f54"
+      "prev_hash": "244f47e0dca7328846d8a2fbd0ac8110e5356258668841df9e14221199821746",
+      "hash": "e4a97f4902b8d11aaad04f74442c101d601077b055b5331c5438ae97ed6187bb"
     }
   ],
   "jim": [
@@ -105,94 +115,104 @@
       "hash": "94979243b21b83052cb043c270d89f0a4e64eb1bbf0a229b02d0e92cc0c67990"
     },
     {
-      "id": 13,
+      "id": 14,
       "ts": "2026-12-14T11:00:00Z",
       "employee_id": "jim",
       "kind": "download",
       "target": "sales/price_list.xlsx",
       "meta": "{\"size\": 120000, \"ip\": \"10.0.0.20\"}",
-      "prev_hash": "27156a24c96d448b0a30ac6545c634b08eb63d631d01fcff9820e9273bc44512",
-      "hash": "bd1c053fdb6633f8a087c77938cb20e692d7eb98ccfefa52ab15d4a01fae6b83"
+      "prev_hash": "4172f3195e64386e2ca618a189e7ea053185b4870259b0e4853a92762af08bf8",
+      "hash": "2a686d4f23d712b7f9c4c8ac03a9bd4f594321b295660e4bd9e98e59a886e761"
     },
     {
-      "id": 16,
+      "id": 15,
+      "ts": "2026-12-14T11:10:00Z",
+      "employee_id": "jim",
+      "kind": "email_received",
+      "target": "pam@dundermifflin.example",
+      "meta": "{\"size\": 671, \"domain\": \"dundermifflin.example\", \"content_sha256\": \"9fb0de9f0fae6af1da3aff5020d01780840dd03bf5099e1bbf843b26bee68bcd\"}",
+      "prev_hash": "2a686d4f23d712b7f9c4c8ac03a9bd4f594321b295660e4bd9e98e59a886e761",
+      "hash": "934442e07000e43e3df25831798ae4b69655ee4bb77a8fe0e29e1a7b6926a088"
+    },
+    {
+      "id": 18,
       "ts": "2026-12-15T08:38:00Z",
       "employee_id": "jim",
       "kind": "login",
       "target": "ws-jim",
       "meta": "{\"ip\": \"10.0.0.20\", \"device\": \"WS-JIM\"}",
-      "prev_hash": "c20022fb60eedc3fbcc1e66e1652c93d2c0f9a02dc78e57659d479a958c2c31a",
-      "hash": "5a7347ebcc059fef5ae591ce308928be247636a6d30c946462f078cf62c872d9"
+      "prev_hash": "64c45ef9cdd9b350f22b1f87aaaf4f22c6b9abf4b194602b5d8857b33fde5cbc",
+      "hash": "9503095899036820507ad25f93fbcd1c1156cc8928639938bd6bb6f891f16b1f"
     },
     {
-      "id": 20,
+      "id": 24,
       "ts": "2026-12-15T14:10:00Z",
       "employee_id": "jim",
       "kind": "email",
       "target": "pam@dundermifflin.example",
       "meta": "{\"size\": 18000, \"domain\": \"dundermifflin.example\"}",
-      "prev_hash": "f36a765c0ad866ed88687388f4a030f8ed88f75a54e94b650b129664bec222e5",
-      "hash": "3145bc4b4e4f41fbb1f3c4e3436b8402acfe87eea64d7f565abb067f2ceb77cb"
+      "prev_hash": "9f117ea7d2c4d73113cf3f26010ec67c68aa77cdf153a980496eeb2b42ce8d2d",
+      "hash": "12c21e5d88de579bf7517506f0b6a75ff420b15884eab95df4b10d181a164153"
     },
     {
-      "id": 22,
+      "id": 26,
       "ts": "2026-12-16T08:39:00Z",
       "employee_id": "jim",
       "kind": "login",
       "target": "ws-jim",
       "meta": "{\"ip\": \"10.0.0.20\", \"device\": \"WS-JIM\"}",
-      "prev_hash": "b0ef0d364d3073d658761585937dbb5cbd074fcdcf11f9ede39edba8efe5469a",
-      "hash": "194494f3c3f053cc2b3270b8b793d6693d501d2199522dfefedfdcf6a83d7e3a"
+      "prev_hash": "4777a0d4f561fccb0d0f9501c43791f41a60ffb9b751f36691db45597304bbf7",
+      "hash": "9b84674eb03b8b962951b28a2286d93ca8829f1b3f08223833e297120f9b24ff"
     },
     {
-      "id": 27,
+      "id": 31,
       "ts": "2026-12-16T17:45:00Z",
       "employee_id": "jim",
       "kind": "download",
       "target": "clients/client_list.csv",
       "meta": "{\"size\": 2400000, \"ip\": \"10.0.0.20\"}",
-      "prev_hash": "4d3f9f7c1dba895158ae96726031b1013529ea743cda74f627aed52f479d3ea8",
-      "hash": "8bc05c5b1a21621ec19fb80fc7f046536c776387a93d8c9744677e877429d11e"
+      "prev_hash": "5105748f23c28e44e9877644b4b274a184ae31d7e78372900b8fc01dd5762cdf",
+      "hash": "cffc26c295a1a1751c8980404d9be3a9d891a87e00fee6866183bcfda37b6168"
     },
     {
-      "id": 28,
+      "id": 32,
       "ts": "2026-12-16T17:52:00Z",
       "employee_id": "jim",
       "kind": "usb_copy",
       "target": "clients/client_list.csv",
       "meta": "{\"size\": 2400000, \"device\": \"USB-SanDisk-32GB\"}",
-      "prev_hash": "8bc05c5b1a21621ec19fb80fc7f046536c776387a93d8c9744677e877429d11e",
-      "hash": "7cfdf29603a009c888effbda67c9fb6be260ef464ed85f7fea12eb9a5880c12e"
+      "prev_hash": "cffc26c295a1a1751c8980404d9be3a9d891a87e00fee6866183bcfda37b6168",
+      "hash": "53b6e137fc2e6bb73c74bb5e37661a08a574d8cabd451e71bcb50ab2d5e57178"
     },
     {
-      "id": 32,
+      "id": 36,
       "ts": "2026-12-17T08:40:00Z",
       "employee_id": "jim",
       "kind": "login",
       "target": "ws-jim",
       "meta": "{\"ip\": \"10.0.0.20\", \"device\": \"WS-JIM\"}",
-      "prev_hash": "a7bdd0e52f48e4d6994c07b7ffb93ac0139407e8eafa5e3c6a17d15b6d4ac398",
-      "hash": "557ed040da5dfce2d9a3c152e77385fccca3418c737e8e61c426cf0325190dda"
+      "prev_hash": "5d8c6d5e23afbfdfbdbe3db57bd61c7d1c57ba1c505dc711c9f62bf73938c4c2",
+      "hash": "174c187d9ccd880d5b79d7842bf0dc18cfc83f6b18a7fd7e46607c34353c62ec"
     },
     {
-      "id": 36,
+      "id": 40,
       "ts": "2026-12-17T09:50:00Z",
       "employee_id": "jim",
       "kind": "file_open",
       "target": "sales/q4_pipeline.xlsx",
       "meta": "{\"size\": 210000, \"ip\": \"10.0.0.20\"}",
-      "prev_hash": "2d59691f3eda821407b5187990a914ce1e66d4257cb52a79a73f8886fe426e63",
-      "hash": "a0e9ad59a2cdb2b3eea65c09679f02034ea235e8d5b17b8dc3db9ba16b04ec31"
+      "prev_hash": "d512e1c5da583681c3e2c07106fd5d660bc46421ca3e015a179db6362649019b",
+      "hash": "76e817f588487b333abf305d3f2d75c8c0aae355f6ed6b7e7e9e4c118274660f"
     },
     {
-      "id": 46,
+      "id": 51,
       "ts": "2026-12-18T08:41:00Z",
       "employee_id": "jim",
       "kind": "login",
       "target": "ws-jim",
       "meta": "{\"ip\": \"10.0.0.20\", \"device\": \"WS-JIM\"}",
-      "prev_hash": "b08fd899b86f76ea4ff2f85c79e0c0f550cb6b456c0073091cddcea76102dc93",
-      "hash": "f2d3dfb9cd3101238d5834fee8e731013c43dec089e30e54517001aac756eb31"
+      "prev_hash": "d3c77c0378a9acdb79116045deb6d717d5d1bc1948be133e99ba860ef55d1887",
+      "hash": "49017f5cfceac5b144f96564fa7996dccdd48067cfbf5e5827729b38fa0b563b"
     }
   ],
   "pam": [
@@ -217,14 +237,34 @@
       "hash": "27156a24c96d448b0a30ac6545c634b08eb63d631d01fcff9820e9273bc44512"
     },
     {
-      "id": 24,
+      "id": 13,
+      "ts": "2026-12-14T10:20:00Z",
+      "employee_id": "pam",
+      "kind": "email_received",
+      "target": "orders@staples-supply.example",
+      "meta": "{\"size\": 653, \"domain\": \"staples-supply.example\", \"content_sha256\": \"298c1b12ddcd028d041a3aa095be191265e5226c0371ff59f8b8b8e287f4b52e\"}",
+      "prev_hash": "27156a24c96d448b0a30ac6545c634b08eb63d631d01fcff9820e9273bc44512",
+      "hash": "4172f3195e64386e2ca618a189e7ea053185b4870259b0e4853a92762af08bf8"
+    },
+    {
+      "id": 21,
+      "ts": "2026-12-15T10:05:00Z",
+      "employee_id": "pam",
+      "kind": "email_received",
+      "target": "support@dundermifflln.example",
+      "meta": "{\"size\": 718, \"domain\": \"dundermifflln.example\", \"content_sha256\": \"fcd7590c3bf7382fef92d1a66310d55b100a0f4ba52fa2719ff9a554f6050923\"}",
+      "prev_hash": "46468baf9d47834f36f31131ecb6573efdf3875f777635827e06bfcbe20967d4",
+      "hash": "fedc24667194898959e0058c6c7aad6bb12ac8f3c63061dad4ba5f5a08c6af36"
+    },
+    {
+      "id": 28,
       "ts": "2026-12-16T13:20:00Z",
       "employee_id": "pam",
       "kind": "email",
       "target": "michael@dundermifflin.example",
       "meta": "{\"size\": 15000, \"domain\": \"dundermifflin.example\"}",
-      "prev_hash": "103769b82ade0eb0eca6e47118d1cddf69229a5fe0a554332b0a3c4556148591",
-      "hash": "9b350073e632f4d3af39b0cfbc7dac7e38f3fc5bfe5161f0db5e52b86e000194"
+      "prev_hash": "c90b8654ab1141cd0d2ce2ad13c0ab7722a2059674cef5b612a2c75b9200fc10",
+      "hash": "c32323c611d5669e2251e03b59dc894e953a87b2c9d20166491d93e98d0bcb37"
     }
   ],
   "ryan": [
@@ -239,104 +279,104 @@
       "hash": "53359ea5ffb30beb2dd652ef22ae3969b782fd1f6cc327dfa78e92e5c130423b"
     },
     {
-      "id": 17,
+      "id": 19,
       "ts": "2026-12-15T08:50:00Z",
       "employee_id": "ryan",
       "kind": "login",
       "target": "ws-ryan",
       "meta": "{\"ip\": \"10.0.0.44\", \"device\": \"WS-RYAN\"}",
-      "prev_hash": "5a7347ebcc059fef5ae591ce308928be247636a6d30c946462f078cf62c872d9",
-      "hash": "3a56ec0610ae25548df27df6c88b58c33ce71e279b513094ba89f3f72a60410c"
+      "prev_hash": "9503095899036820507ad25f93fbcd1c1156cc8928639938bd6bb6f891f16b1f",
+      "hash": "e1b2aec48b1d4c058be8ae3865df5146b1591f652aa487eb0ff6137d094927ae"
     },
     {
-      "id": 19,
+      "id": 23,
       "ts": "2026-12-15T12:00:00Z",
       "employee_id": "ryan",
       "kind": "file_open",
       "target": "sales/price_list.xlsx",
       "meta": "{\"size\": 120000, \"ip\": \"10.0.0.44\"}",
-      "prev_hash": "4fc22769473cdb12a6467d25a0297e4d1f9acf2710e8622aec3f7c6a2ec66bc7",
-      "hash": "f36a765c0ad866ed88687388f4a030f8ed88f75a54e94b650b129664bec222e5"
+      "prev_hash": "be15b6ad27617c282102e9ef68a658ba98ff640601a376c136e0d5acd65f739c",
+      "hash": "9f117ea7d2c4d73113cf3f26010ec67c68aa77cdf153a980496eeb2b42ce8d2d"
     },
     {
-      "id": 23,
+      "id": 27,
       "ts": "2026-12-16T08:51:00Z",
       "employee_id": "ryan",
       "kind": "login",
       "target": "ws-ryan",
       "meta": "{\"ip\": \"10.0.0.44\", \"device\": \"WS-RYAN\"}",
-      "prev_hash": "194494f3c3f053cc2b3270b8b793d6693d501d2199522dfefedfdcf6a83d7e3a",
-      "hash": "103769b82ade0eb0eca6e47118d1cddf69229a5fe0a554332b0a3c4556148591"
+      "prev_hash": "9b84674eb03b8b962951b28a2286d93ca8829f1b3f08223833e297120f9b24ff",
+      "hash": "c90b8654ab1141cd0d2ce2ad13c0ab7722a2059674cef5b612a2c75b9200fc10"
     },
     {
-      "id": 25,
+      "id": 29,
       "ts": "2026-12-16T13:30:00Z",
       "employee_id": "ryan",
       "kind": "file_open",
       "target": "sales/q4_pipeline.xlsx",
       "meta": "{\"size\": 210000, \"ip\": \"10.0.0.44\"}",
-      "prev_hash": "9b350073e632f4d3af39b0cfbc7dac7e38f3fc5bfe5161f0db5e52b86e000194",
-      "hash": "a1461076f0d142970f2cf65c665d27a2b814a7498127990febaadb0e29dc2ab7"
+      "prev_hash": "c32323c611d5669e2251e03b59dc894e953a87b2c9d20166491d93e98d0bcb37",
+      "hash": "9a48b4fdad4ef17fb7fe890eb7b3c7c0db169cf0cc691ce7a47f82f14c4a9989"
     },
     {
-      "id": 33,
+      "id": 37,
       "ts": "2026-12-17T08:52:00Z",
       "employee_id": "ryan",
       "kind": "login",
       "target": "ws-ryan",
       "meta": "{\"ip\": \"10.0.0.44\", \"device\": \"WS-RYAN\"}",
-      "prev_hash": "557ed040da5dfce2d9a3c152e77385fccca3418c737e8e61c426cf0325190dda",
-      "hash": "3db8ac01662346f7763434aee6971a680853bc9524dabf1018bce42496ec91bd"
+      "prev_hash": "174c187d9ccd880d5b79d7842bf0dc18cfc83f6b18a7fd7e46607c34353c62ec",
+      "hash": "244f47e0dca7328846d8a2fbd0ac8110e5356258668841df9e14221199821746"
     },
     {
-      "id": 37,
+      "id": 41,
       "ts": "2026-12-17T15:00:00Z",
       "employee_id": "ryan",
       "kind": "download",
       "target": "sales/price_list.xlsx",
       "meta": "{\"size\": 120000, \"ip\": \"10.0.0.44\"}",
-      "prev_hash": "a0e9ad59a2cdb2b3eea65c09679f02034ea235e8d5b17b8dc3db9ba16b04ec31",
-      "hash": "b0b5524778387c409360b59a350534c650df1e3bb1c98e1beb0cb021d617558e"
+      "prev_hash": "76e817f588487b333abf305d3f2d75c8c0aae355f6ed6b7e7e9e4c118274660f",
+      "hash": "951c51516d2a6417e748627689925c393b9e7ca0dfc2f56849169667136f11cd"
     },
     {
-      "id": 47,
+      "id": 52,
       "ts": "2026-12-18T08:52:00Z",
       "employee_id": "ryan",
       "kind": "login",
       "target": "ws-ryan",
       "meta": "{\"ip\": \"10.0.0.44\", \"device\": \"WS-RYAN\"}",
-      "prev_hash": "f2d3dfb9cd3101238d5834fee8e731013c43dec089e30e54517001aac756eb31",
-      "hash": "574563bd6b0ca11aa82b462c3807f535e561c405b22b6d51c2fa1c61dcc3aa60"
+      "prev_hash": "49017f5cfceac5b144f96564fa7996dccdd48067cfbf5e5827729b38fa0b563b",
+      "hash": "c367f8f2bd83b25e8b8050e0827ad45ddfef7ee10df0d7876595f287191aa94c"
     },
     {
-      "id": 48,
+      "id": 54,
       "ts": "2026-12-19T23:02:00Z",
       "employee_id": "ryan",
       "kind": "login",
       "target": "ws-ryan",
       "meta": "{\"ip\": \"10.0.0.44\", \"device\": \"WS-RYAN\"}",
-      "prev_hash": "574563bd6b0ca11aa82b462c3807f535e561c405b22b6d51c2fa1c61dcc3aa60",
-      "hash": "9e2498939af877a38898b127863cce42f712af1c8f8e6bdad14509ac3c058bc9"
+      "prev_hash": "129f3c317c069d56da1fb4aeefa3ff92a5aae736065c9ca39d2c78521b6c475c",
+      "hash": "912efb09614e149ca9e47813e1a06974801d9848309e36d4ef8618c1b6d20a65"
     },
     {
-      "id": 49,
+      "id": 55,
       "ts": "2026-12-19T23:10:00Z",
       "employee_id": "ryan",
       "kind": "file_open",
       "target": "finance/q4_margins.xlsx",
       "meta": "{\"size\": 1800000, \"ip\": \"10.0.0.44\"}",
-      "prev_hash": "9e2498939af877a38898b127863cce42f712af1c8f8e6bdad14509ac3c058bc9",
-      "hash": "223a89a4d2596cd671778f6cd984ee918dd4216d6a0af1c68634869fa42480cd"
+      "prev_hash": "912efb09614e149ca9e47813e1a06974801d9848309e36d4ef8618c1b6d20a65",
+      "hash": "39089801ddf560d500d5862eaa2d1119e5c509829a3420959d14fc5f7e760f14"
     },
     {
-      "id": 50,
+      "id": 56,
       "ts": "2026-12-19T23:40:00Z",
       "employee_id": "ryan",
       "kind": "email",
       "target": "tips@competitor-paper.example",
       "meta": "{\"size\": 1800000, \"domain\": \"competitor-paper.example\"}",
-      "prev_hash": "223a89a4d2596cd671778f6cd984ee918dd4216d6a0af1c68634869fa42480cd",
-      "hash": "6c28f2cbdeb75303740cc8a81455c65e6bedb03d405e04742644819b591d185d"
+      "prev_hash": "39089801ddf560d500d5862eaa2d1119e5c509829a3420959d14fc5f7e760f14",
+      "hash": "ff78ff613cf578d589bbb35409e901958ad1d89f736eb84fd23dd9e9bf65821a"
     }
   ],
   "angela": [
@@ -361,24 +401,34 @@
       "hash": "caecd211f05b756d4038a57aeccb494d2d52a3ef22dfaf77e860fcd8dd8b093c"
     },
     {
-      "id": 26,
+      "id": 30,
       "ts": "2026-12-16T14:40:00Z",
       "employee_id": "angela",
       "kind": "file_open",
       "target": "finance/ledger.xlsx",
       "meta": "{\"size\": 530000, \"ip\": \"10.0.0.31\"}",
-      "prev_hash": "a1461076f0d142970f2cf65c665d27a2b814a7498127990febaadb0e29dc2ab7",
-      "hash": "4d3f9f7c1dba895158ae96726031b1013529ea743cda74f627aed52f479d3ea8"
+      "prev_hash": "9a48b4fdad4ef17fb7fe890eb7b3c7c0db169cf0cc691ce7a47f82f14c4a9989",
+      "hash": "5105748f23c28e44e9877644b4b274a184ae31d7e78372900b8fc01dd5762cdf"
     },
     {
-      "id": 35,
+      "id": 39,
       "ts": "2026-12-17T09:05:00Z",
       "employee_id": "angela",
       "kind": "login",
       "target": "ws-angela",
       "meta": "{\"ip\": \"10.0.0.31\", \"device\": \"WS-ANGELA\"}",
-      "prev_hash": "0e19cec79a70a77f25f5d796abebf36ecb713c0730fc01b36f1f1cbff77a1f54",
-      "hash": "2d59691f3eda821407b5187990a914ce1e66d4257cb52a79a73f8886fe426e63"
+      "prev_hash": "e4a97f4902b8d11aaad04f74442c101d601077b055b5331c5438ae97ed6187bb",
+      "hash": "d512e1c5da583681c3e2c07106fd5d660bc46421ca3e015a179db6362649019b"
+    },
+    {
+      "id": 53,
+      "ts": "2026-12-18T09:40:00Z",
+      "employee_id": "angela",
+      "kind": "email_received",
+      "target": "billing@hammermill-paper.example",
+      "meta": "{\"size\": 698, \"domain\": \"hammermill-paper.example\", \"content_sha256\": \"0fdd7ac7de1548c5b418c656a65d3b53a827f4e0ecac31791b30ddf8eeeb3d67\"}",
+      "prev_hash": "c367f8f2bd83b25e8b8050e0827ad45ddfef7ee10df0d7876595f287191aa94c",
+      "hash": "129f3c317c069d56da1fb4aeefa3ff92a5aae736065c9ca39d2c78521b6c475c"
     }
   ],
   "kevin": [
@@ -403,114 +453,124 @@
       "hash": "15baac3cb69f927a580d5aba49c42a559b39fda88d1018104c1886b26dc055ec"
     },
     {
-      "id": 15,
+      "id": 17,
       "ts": "2026-12-15T08:31:00Z",
       "employee_id": "kevin",
       "kind": "login",
       "target": "ws-kevin",
       "meta": "{\"ip\": \"10.0.0.33\", \"device\": \"WS-KEVIN\"}",
-      "prev_hash": "0dc6c74af7189114baca4995e9f84c820024a1bb59d71fa01048be3adf0339bf",
-      "hash": "c20022fb60eedc3fbcc1e66e1652c93d2c0f9a02dc78e57659d479a958c2c31a"
+      "prev_hash": "693489d1a9515ae697ee197d4db4b485cc357bdef18cdc3ad84254b441e734bb",
+      "hash": "64c45ef9cdd9b350f22b1f87aaaf4f22c6b9abf4b194602b5d8857b33fde5cbc"
     },
     {
-      "id": 21,
+      "id": 25,
       "ts": "2026-12-16T08:32:00Z",
       "employee_id": "kevin",
       "kind": "login",
       "target": "ws-kevin",
       "meta": "{\"ip\": \"10.0.0.33\", \"device\": \"WS-KEVIN\"}",
-      "prev_hash": "3145bc4b4e4f41fbb1f3c4e3436b8402acfe87eea64d7f565abb067f2ceb77cb",
-      "hash": "b0ef0d364d3073d658761585937dbb5cbd074fcdcf11f9ede39edba8efe5469a"
+      "prev_hash": "12c21e5d88de579bf7517506f0b6a75ff420b15884eab95df4b10d181a164153",
+      "hash": "4777a0d4f561fccb0d0f9501c43791f41a60ffb9b751f36691db45597304bbf7"
     },
     {
-      "id": 31,
+      "id": 35,
       "ts": "2026-12-17T08:35:00Z",
       "employee_id": "kevin",
       "kind": "login",
       "target": "ws-kevin",
       "meta": "{\"ip\": \"10.0.0.33\", \"device\": \"WS-KEVIN\"}",
-      "prev_hash": "1d63a97ea8ae70cfd76948b0e391928eb94530f2e6b9127060bebd31d46e6c82",
-      "hash": "a7bdd0e52f48e4d6994c07b7ffb93ac0139407e8eafa5e3c6a17d15b6d4ac398"
+      "prev_hash": "dec4fe182918fc89d529468293ba26eb72842e17eee19b9168f5d65f7165f220",
+      "hash": "5d8c6d5e23afbfdfbdbe3db57bd61c7d1c57ba1c505dc711c9f62bf73938c4c2"
     },
     {
-      "id": 38,
+      "id": 42,
+      "ts": "2026-12-17T16:20:00Z",
+      "employee_id": "kevin",
+      "kind": "email_received",
+      "target": "michael.scott.dm@gmail-mail.example",
+      "meta": "{\"size\": 879, \"domain\": \"gmail-mail.example\", \"content_sha256\": \"fec0c3925822076944d54d35af931bc356d655e18b019d6a91614c217f99d13e\"}",
+      "prev_hash": "951c51516d2a6417e748627689925c393b9e7ca0dfc2f56849169667136f11cd",
+      "hash": "beecaea8eebc08350a0b07a209ac18c181cee4f20c2f5778fd35658ed9e840e2"
+    },
+    {
+      "id": 43,
       "ts": "2026-12-17T19:30:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/ledger.xlsx",
       "meta": "{\"size\": 410000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "b0b5524778387c409360b59a350534c650df1e3bb1c98e1beb0cb021d617558e",
-      "hash": "9711e1191c7dc0217cf75f7f0655d783fda955013fc328f606d02586109aeaf4"
+      "prev_hash": "beecaea8eebc08350a0b07a209ac18c181cee4f20c2f5778fd35658ed9e840e2",
+      "hash": "1068b47d658681be93a62e42a79eb05d5ff4c7a950c98c59874ae15f72c71b5e"
     },
     {
-      "id": 39,
+      "id": 44,
       "ts": "2026-12-17T19:34:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/payroll_q4.xlsx",
       "meta": "{\"size\": 530000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "9711e1191c7dc0217cf75f7f0655d783fda955013fc328f606d02586109aeaf4",
-      "hash": "e058c1a9de008a61ed46335b222111e318810516be9a49f8fef4f39206e4a444"
+      "prev_hash": "1068b47d658681be93a62e42a79eb05d5ff4c7a950c98c59874ae15f72c71b5e",
+      "hash": "b54e45f85402655a6d4d2640910724c6e8f9c444a834acc62f1655885e05f886"
     },
     {
-      "id": 40,
+      "id": 45,
       "ts": "2026-12-17T19:39:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/payables.xlsx",
       "meta": "{\"size\": 380000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "e058c1a9de008a61ed46335b222111e318810516be9a49f8fef4f39206e4a444",
-      "hash": "8caf27e82a20d1644cb0088d7eb6ae7432095965a73765f6b5e0c7027d3672df"
+      "prev_hash": "b54e45f85402655a6d4d2640910724c6e8f9c444a834acc62f1655885e05f886",
+      "hash": "86fc11e4ed685c5210d5b044bd097e938e4fd402ea1ff593c5c0b70efd20fd8b"
     },
     {
-      "id": 41,
+      "id": 46,
       "ts": "2026-12-17T19:43:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/receivables.xlsx",
       "meta": "{\"size\": 760000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "8caf27e82a20d1644cb0088d7eb6ae7432095965a73765f6b5e0c7027d3672df",
-      "hash": "7c1392a3f82fa2bc98cd37ad2a16c823afbad3eb7447471c9a9407d31dc0b35b"
+      "prev_hash": "86fc11e4ed685c5210d5b044bd097e938e4fd402ea1ff593c5c0b70efd20fd8b",
+      "hash": "5f8440a55753362b5075c05aa7abcd8617549f7199c1f4b80ef0d23c846771e9"
     },
     {
-      "id": 42,
+      "id": 47,
       "ts": "2026-12-17T19:49:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/tax_summary.xlsx",
       "meta": "{\"size\": 290000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "7c1392a3f82fa2bc98cd37ad2a16c823afbad3eb7447471c9a9407d31dc0b35b",
-      "hash": "aa161ea4d17cbfc314296102a4423450903b91e5001af70c610fff2134bdd628"
+      "prev_hash": "5f8440a55753362b5075c05aa7abcd8617549f7199c1f4b80ef0d23c846771e9",
+      "hash": "cabc8be32354bf685a5f392e3ef6ed0941d6accb1e3e956d3c72d32c461eb1e8"
     },
     {
-      "id": 43,
+      "id": 48,
       "ts": "2026-12-17T19:54:00Z",
       "employee_id": "kevin",
       "kind": "download",
       "target": "finance/audit_notes.xlsx",
       "meta": "{\"size\": 620000, \"ip\": \"10.0.0.33\"}",
-      "prev_hash": "aa161ea4d17cbfc314296102a4423450903b91e5001af70c610fff2134bdd628",
-      "hash": "86fa78f9f655af1932e5c651ba61146d37bf2cbc9ddf10e9cd58663e96cfd9ed"
+      "prev_hash": "cabc8be32354bf685a5f392e3ef6ed0941d6accb1e3e956d3c72d32c461eb1e8",
+      "hash": "8d5840987a9506f537e9c6ec88ae380e8ffb7c539044bde9039460095253182e"
     },
     {
-      "id": 44,
+      "id": 49,
       "ts": "2026-12-17T20:05:00Z",
       "employee_id": "kevin",
       "kind": "usb_copy",
       "target": "finance/audit_notes.xlsx",
       "meta": "{\"size\": 620000, \"device\": \"USB-Kingston-16GB\"}",
-      "prev_hash": "86fa78f9f655af1932e5c651ba61146d37bf2cbc9ddf10e9cd58663e96cfd9ed",
-      "hash": "c3589e7791658f379708f203895ff361eeac8b64b62f9b84bc94f31c8fb88c66"
+      "prev_hash": "8d5840987a9506f537e9c6ec88ae380e8ffb7c539044bde9039460095253182e",
+      "hash": "f115d822ef306ef8cd3f0af594a81e1c32e2ca967684836e14a0e0ed6805cadf"
     },
     {
-      "id": 45,
+      "id": 50,
       "ts": "2026-12-18T08:34:00Z",
       "employee_id": "kevin",
       "kind": "login",
       "target": "ws-kevin",
       "meta": "{\"ip\": \"10.0.0.33\", \"device\": \"WS-KEVIN\"}",
-      "prev_hash": "c3589e7791658f379708f203895ff361eeac8b64b62f9b84bc94f31c8fb88c66",
-      "hash": "b08fd899b86f76ea4ff2f85c79e0c0f550cb6b456c0073091cddcea76102dc93"
+      "prev_hash": "f115d822ef306ef8cd3f0af594a81e1c32e2ca967684836e14a0e0ed6805cadf",
+      "hash": "d3c77c0378a9acdb79116045deb6d717d5d1bc1948be133e99ba860ef55d1887"
     }
   ]
 }

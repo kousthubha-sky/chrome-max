@@ -1,12 +1,11 @@
 # LeakHunt - system review
 
 This document explains what LeakHunt is made of, how data flows through it, where the complexity lives, and what could go wrong.
-It describes the code as it is on `main`, except section 12, which reviews the planned Checkpoint 2 design.
+It describes the code as it is on the Checkpoint 2 build, and section 12 reviews how phishing detection was added.
 Every number here was measured from the repo, not estimated.
 For rehearsing the demo and the judges' questions, read `docs/STUDY_GUIDE.md` after this.
 
-## 1.
-What the system does
+## 1. What the system does
 
 LeakHunt is a digital forensic system for a fictional paper company (Dunder Mifflin) whose confidential sales data is leaking.
 It answers four questions:
@@ -19,10 +18,9 @@ It answers four questions:
 | Whose copy of this leaked document is it? | The document fingerprint |
 
 Checkpoint 2 adds a fifth question: is this email trying to trick someone?
-That part is designed (section 12) but not built.
+That is built on the same event stream (section 12).
 
-## 2.
-Architecture at a glance
+## 2. Architecture at a glance
 
 ```mermaid
 flowchart LR
@@ -30,15 +28,17 @@ flowchart LR
     UI["React dashboard (frontend/)"]
   end
   subgraph Backend["FastAPI backend (backend/)"]
-    API["main.py - 6 routes"]
-    RULES["engine/rules.py - 4 rules"]
-    CHAIN["engine/chain.py - hash chain"]
+    API["main.py - 7 routes"]
+    RULES["engine/rules.py - 4 leak rules"]
+    PHISH["engine/phishing.py - 6 phishing rules"]
+    CHAIN["engine/chain.py - hash chain and email digests"]
     FP["engine/fingerprint.py - 2 layers"]
     SEED["data/seed.py - sample company"]
   end
   DB[("SQLite by default, Neon Postgres via DATABASE_URL")]
   UI -- "JSON over HTTP" --> API
   API --> RULES
+  API --> PHISH
   API --> CHAIN
   API --> FP
   API <--> DB
@@ -52,15 +52,14 @@ Three ideas hold the design together:
    Rules, the timeline and the chain all work on that single stream.
 3. **Evidence is chained.** Each event stores a hash of itself and the previous event, so changing history leaves a visible break.
 
-## 3.
-The workflows
+## 3. The workflows
 
 ### Startup
 
 1. `uvicorn` imports `main.py`, which builds the database engine from `db.py`.
 2. On startup `create_db()` creates any missing tables.
-3. `seed()` inserts 12 employees and 273 events, but only if the employee table is empty.
-4. Each seeded event is hashed into the chain in chronological order.
+3. `seed()` inserts 12 employees, 297 events and the 24 received emails among them, but only if the employee table is empty.
+4. Each seeded event is hashed into the chain in chronological order, and each email's content digest is sealed into its event first.
 
 ### Scan, then investigate
 
@@ -101,28 +100,28 @@ sequenceDiagram
    If it finds a known code, that is the answer.
 4. Otherwise layer 2 compares the word choices against every employee's expected choices and answers only if the match is statistically convincing.
 
-## 4.
-Components
+## 4. Components
 
 | Component | Responsibility | Non-blank lines | Tests |
 | --- | --- | --- | --- |
-| `backend/main.py` | The 6 routes, startup, open CORS | 55 | `test_api.py` (4) |
+| `backend/main.py` | The 7 routes, startup, open CORS | 65 | `test_api.py` (7) |
 | `backend/models.py` | The 4 tables and the event kinds | 43 | `test_models.py` (3) |
 | `backend/db.py` | Choosing SQLite or Postgres, sessions | 37 | `test_db.py` (6) |
-| `backend/engine/rules.py` | The 4 detection rules and `run_rules` | 153 | `test_rules.py` (12) |
-| `backend/engine/chain.py` | `hash_event`, `verify_chain` | 46 | `test_chain.py` (7) |
+| `backend/engine/rules.py` | The 4 leak rules and `run_rules` | 161 | `test_rules.py` (12) |
+| `backend/engine/phishing.py` | The 6 phishing and impersonation rules | 162 | `test_phishing.py` (10) |
+| `backend/engine/chain.py` | Event hash chain, email digests, the evidence check | 97 | `test_chain.py` (14) |
 | `backend/engine/fingerprint.py` | `make_copy`, `identify` | 107 | `test_fingerprint.py` (50) |
-| `backend/data/seed.py` | The sample company and the planted leaks | 187 | `test_seed.py` (6) |
-| `frontend/src` | Dashboard, API module, helpers, styles | 1,041 | `lib.test.js` (8) |
+| `backend/data/seed.py` | The sample company and the planted leaks | 195 | `test_seed.py` (6) |
+| `backend/data/emails.py` | 24 received emails, three planted phishing incidents | 122 | `test_emails_seed.py` (7) |
+| `frontend/src` | Dashboard, API module, helpers, email viewer, styles | 1,333 | `lib.test.js` (11) |
 
-The backend source is 628 lines and its tests are 471 lines, so there is roughly one line of test for every 1.3 lines of code.
+The backend source is 989 lines and its tests are 804 lines, so there is roughly one line of test for every 1.2 lines of code.
 
-## 5.
-Data model and the hash chain
+## 5. Data model and the hash chain
 
-**Tables.** `Employee` (id, name, role, clearance), `Event` (id, ts, employee_id, kind, target, meta, prev_hash, hash), `Alert` (id, event_id, employee_id, rule, score, reason), and for Checkpoint 2 `Email`.
+**Tables.** `Employee` (id, name, role, clearance), `Event` (id, ts, employee_id, kind, target, meta, prev_hash, hash), `Alert` (id, event_id, employee_id, rule, score, reason), and `Email` (the content of each received message, Checkpoint 2).
 
-**Event.meta** is a JSON string whose keys depend on the kind: `ip`, `device`, `size`, `domain`.
+**Event.meta** is a JSON string whose keys depend on the kind: `ip`, `device`, `size`, `domain`, and `content_sha256` for received emails.
 Storing it as text keeps the schema stable while each kind carries different details.
 
 **The chain.** Event 1 has `prev_hash` equal to 64 zeros.
@@ -134,19 +133,23 @@ A real example from the seed data, around Jim's leak:
 
 | Event | prev_hash | hash | What it is |
 | --- | --- | --- | --- |
-| #271 | `ee58171d97..` | `54e1c2e3a9..` | a file opened |
-| #272 | `54e1c2e3a9..` | `ae08d3b9ad..` | Jim downloads `clients/client_list.csv` |
-| #273 | `ae08d3b9ad..` | `8f9158108d..` | Jim copies it to USB |
+| #295 | `0181e316fc..` | `f9c2525736..` | a file opened |
+| #296 | `f9c2525736..` | `52ca3a869a..` | Jim downloads `clients/client_list.csv` |
+| #297 | `52ca3a869a..` | `9c62fd5549..` | Jim copies it to USB |
 
-Changing #272's target to something innocent makes `verify_chain` return `(False, 272)`, and restoring it returns `(True, None)`.
+Changing #296's target to something innocent makes `verify_chain` return `(False, 296)`, and restoring it returns `(True, None)`.
 This was run against the real seed data.
 
 **What the chain does not protect against:** someone who rewrites every hash from the edit onwards, or deletes events from the end, passes verification.
 Closing that needs the latest hash stored somewhere the database administrator cannot write.
 This is written down as a known limit in `chain.py`.
 
-## 6.
-The detection engine
+**Received emails (Checkpoint 2).** Each received email is also an event, so it sits in the same chain.
+Its content (sender, reply-to, subject, body, links, attachments) lives in the `Email` table, and a SHA-256 of that content is stored inside the event's `meta` as `content_sha256` before the event is hashed.
+`verify_emails` recomputes the digest of every stored email, and `verify_evidence` combines that with the chain check and reports the earliest failure.
+So editing an email body is caught and names that email's event, and rewriting the stored digest to match is caught too, because the event's own hash then no longer fits.
+
+## 6. The detection engine
 
 Each rule is one plain function from a list of events to a list of alerts.
 `RULES` is just a list of those functions, and `run_rules` sorts the events by time and runs them all.
@@ -165,12 +168,28 @@ Adding a rule means writing one function and appending it to the list.
 | | the same, 100 KB or more | 70 |
 | | the same, 1 MB or more | 90 |
 
-On the seed data a scan produces 26 alerts: 15 `after_hours_access`, 7 `external_email`, 2 `bulk_download` and 2 `usb_after_download`.
+On the seed data the four leak rules produce 26 alerts: 15 `after_hours_access`, 7 `external_email`, 2 `bulk_download` and 2 `usb_after_download`.
 The three planted leaks score 85 (Kevin), 90 (Ryan) and 85 (Jim), the red herring Dwight stays at 35, and ordinary staff stay at 50 or below.
 That gap is the point of the scoring: real leaks must stand out from normal behaviour.
 
-## 7.
-The fingerprint
+### The phishing rules (Checkpoint 2)
+
+They live in `engine/phishing.py`, take the events plus the emails and employees, and examine only received emails.
+The alert goes to the recipient and its reason names the sender.
+
+| Rule | Fires on | Score |
+| --- | --- | --- |
+| `display_name_spoof` | an outside sender whose display name is an employee's name | 80 |
+| `lookalike_domain` | a sender domain within 2 edits of ours, or containing our brand | 85 |
+| `reply_to_mismatch` | a Reply-To on a different domain than the sender's | 60 |
+| `suspicious_link` | a link whose shown text names another domain, a bare IP, or a lookalike | 70 |
+| `urgent_request` | an outside sender who pressures the reader and asks for money, credentials or files | 50 |
+| `risky_attachment` | an outside sender's program or macro file, even behind a document name | 75 |
+
+On the seed data they raise 10 alerts, all on the three planted incidents, and the 20 ordinary emails raise none.
+A full scan therefore produces 36 alerts.
+
+## 7. The fingerprint
 
 The fingerprint needs no database table.
 Everything is derived from the employee id with a hash, so `identify` can recompute every employee's fingerprint from the employee list alone.
@@ -195,8 +214,7 @@ With 12 employees and a perfect match, 11 distinct word pairs give a 0.6% chance
 With 10 pairs the chance is 1.2%, which is over the 1% limit, so it refuses to answer.
 Random text with all 26 slots fooled it 8 times in 3,000 (0.27%).
 
-## 8.
-The frontend
+## 8. The frontend
 
 The dashboard is plain React with no UI library.
 All backend calls live in `api.js`, and the pure logic (sorting, formatting, the timeline window) lives in `lib.js` so it can be unit tested without a browser.
@@ -207,8 +225,7 @@ The timeline's loading state is derived during render rather than set in an effe
 Mock mode (`VITE_USE_MOCK=true`) answers from generated JSON.
 The mock events are a real hash chain and the mock alerts are what the real rules produce for them, so the mock cannot drift from the backend contract unnoticed.
 
-## 9.
-Complexity
+## 9. Complexity
 
 ### Algorithmic
 
@@ -223,16 +240,16 @@ Complexity
 | `identify` | O(L + E x P) | E employees, P = 26 word pairs. Tiny |
 | Seed | about 10 weekdays x 12 people | runs once |
 
-With 273 events everything is instant, and nothing here would hurt at tens of thousands of events.
+With 297 events everything is instant, and nothing here would hurt at tens of thousands of events.
 The first place real scale would bite is `/scan` loading all events at once, then the alert list rendering without paging.
 
 ### System complexity
 
 | Measure | Count |
 | --- | --- |
-| Tables | 3 (4 with Checkpoint 2) |
-| Routes | 6 |
-| Detection rules | 4 (10 with Checkpoint 2) |
+| Tables | 4 |
+| Routes | 7 |
+| Detection rules | 10 (4 leak rules, 6 phishing rules) |
 | Backend dependencies | 8 |
 | Frontend runtime dependencies | 2 (React and React DOM) |
 | Moving parts a new person must learn | the event stream, the chain, the rules list, the two fingerprint layers |
@@ -244,15 +261,15 @@ Everything else is deliberately flat.
 
 | Change | Touches |
 | --- | --- |
-| Add a detection rule | one function and one line in `RULES` in `rules.py`, one test, optionally a label in `lib.js` |
+| Add a leak rule | one function and one line in `RULES` in `rules.py`, one test, optionally a label in `lib.js` |
+| Add a phishing rule | one function and one line in `PHISHING_RULES` in `phishing.py`, one test, a label in `lib.js` (and a field mapping there if it should highlight part of the email) |
 | Change a threshold | a constant at the top of `rules.py`, the table in `CLAUDE.md`, the tests |
 | Add an event kind | `EVENT_KINDS` in `models.py`, the contract table, a label in `lib.js` |
 | Add a fingerprint word pair | append to `WORD_PAIRS` (never reorder, or old copies stop matching) |
 | Change which fields are hashed | `chain.py`, then reseed, because every stored hash becomes invalid |
 | Move to Neon | set `DATABASE_URL`, nothing else |
 
-## 10.
-Design decisions and trade-offs
+## 10. Design decisions and trade-offs
 
 | Decision | Why | Cost |
 | --- | --- | --- |
@@ -266,8 +283,7 @@ Design decisions and trade-offs
 | Contract-first (`CLAUDE.md`) | four people, almost no merge conflicts | the document must be kept true |
 | Mock mode in the frontend | frontend work never waits for the backend | mock data must be regenerated if the contract changes |
 
-## 11.
-Risks and limits
+## 11. Risks and limits
 
 Ranked roughly by how much they matter for a real deployment.
 
@@ -278,42 +294,45 @@ Ranked roughly by how much they matter for a real deployment.
    Real traffic would need tuning, and the six ordinary client emails that score 50 show the `external_email` rule is already noisy.
 5. **Live Postgres is untested.** The SQLite path is fully tested.
    The Neon path has unit tests for URL handling and a checked table definition, but no run against a real Postgres, and the chain depends on ids following insert order.
-6. **No browser-level testing.** The frontend has lint, a build and 8 unit tests on its helpers, but no component or end-to-end tests, and nobody has looked at it in a browser yet.
+6. **No browser-level testing.** The frontend has lint, a build, 11 unit tests on its helpers and a one-off server-side render of the new components, but no component or end-to-end tests, and nobody has looked at it in a browser yet.
 7. **Tables are created, never migrated.** A schema change needs a manual drop and reseed.
 8. **Concurrent scans.** Two scans at once would race on replacing the alerts.
    Fine for a demo, not for production.
+9. **Phishing heuristics.** The phishing rules are word lists, edit distance and extension lists, so a paraphrase, a lookalike built from look-alike letters, or a payload in an ordinary file type would pass.
+   They also read only what the email says, not whether it truly came from the claimed server (no SPF or DKIM checks).
 
-## 12.
-Checkpoint 2 design review (not built yet)
+## 12. Checkpoint 2: how phishing detection was added
 
-Checkpoint 2 asks for detection of suspicious emails and impersonation attempts, extending Checkpoint 1.
-The full contract is in `CLAUDE.md`, and the `Email` model and the `email_received` event kind are already in `models.py` on `main`.
+Checkpoint 2 asked for detection of suspicious emails and impersonation attempts, extending Checkpoint 1.
+It was added without changing any Checkpoint 1 behaviour: the leak rules still raise exactly 26 alerts on the seed data, and the only existing test touched was one table in the seed test that learned the new event kind.
 
-**The approach.** Received emails become events in the same chain, each with an `Email` row holding sender, reply-to, subject, body, links and attachments.
-Six new rules read those rows: `display_name_spoof`, `lookalike_domain`, `reply_to_mismatch`, `suspicious_link`, `urgent_request` and `risky_attachment`.
-They produce ordinary alerts, so the same scan, the same alert list and the same timeline work unchanged.
-
-**Why this is safe.** The existing rules ignore the new event kind, so Checkpoint 1 behaviour cannot change, and `run_rules` gains optional arguments so old callers keep working.
-
-**The part worth presenting.** Each email's content gets a SHA-256 stored inside its event, so editing a message after the fact breaks the evidence check just like editing an event does.
-The planted story ties both checkpoints together: Kevin looks like the leaker, but an email three hours earlier from someone pretending to be Michael shows he was manipulated.
-
-| Module | Change | Risk |
+| Module | What changed | Why it is safe |
 | --- | --- | --- |
-| `models.py` | done: `Email` table, `email_received` kind | low, the new table is created automatically |
-| `chain.py` | add `hash_email`, extend the evidence check | medium: the canonical form must be identical at seed time and verify time |
-| `phishing.py` | new, six rules | medium: word lists and edit distance will need tuning to avoid false alarms |
-| `rules.py`, `main.py` | optional arguments, `/emails/{id}`, scan loads emails | low |
-| `seed.py`, `emails.py` | merge about 25 emails into the single chain | medium: touches a teammate's file, and ordering must stay chronological |
-| Frontend | label, open-email view with red flags, rule names | low |
+| `models.py` | `Email` table and the `email_received` event kind | the new table is created automatically, and CP1 rules ignore the new kind |
+| `chain.py` | `hash_email`, `verify_emails`, `verify_evidence` | seeding and verification share one canonical form, and a test pins it |
+| `phishing.py` | six rules in `PHISHING_RULES` | each takes `(events, emails, employees)` and has its own tests |
+| `rules.py` | `run_rules(events, emails=None, employees=None)` | calling it with events alone behaves exactly as before |
+| `main.py` | `GET /emails/{event_id}`, scan and verify read emails | `/evidence/verify` keeps its response shape |
+| `emails.py`, `seed.py` | 20 ordinary emails and 3 incidents merged into the one chain | a test pins that the incidents raise exactly 10 alerts and the ordinary mail none |
+| Frontend | email viewer, labels, regenerated mock data | emails render as plain text, and links are shown but never clickable |
+
+**The story the data tells.**
+On Thursday 10 December at 16:20 UTC an email arrives for Kevin that says it is from Michael Scott but comes from a free-mail address.
+It asks, urgently, for the Q4 finance files on a USB drive.
+At 19:30 Kevin downloads six finance files and later copies one to USB, which is why the Checkpoint 1 rules flag him.
+Together the two checkpoints show Kevin was manipulated, and the impersonator is the one to find.
+The email's content is sealed into the evidence chain, so nobody can quietly edit it afterwards.
+The other two incidents are a lookalike-domain credential phish to Pam and Andy and an invoice to Oscar with a switched reply-to and a program disguised as a PDF.
+
+**Limits of the heuristics** are in section 11, item 9.
+Beyond those, emails are modelled as received only, and attachments are judged by name, not by content.
 
 **Open questions.**
-Should an impersonation alert attach to the person who received the email (the current design) or to the person being impersonated?
-Should sent replies be modelled, or only received mail?
-Do we want a rule that links the two checkpoints automatically, for example "after-hours downloads within hours of a suspicious email", or is the story enough?
+Should an impersonation alert also appear against the person being impersonated (Michael), not only the recipient?
+Should a rule link a suspicious email to later after-hours activity by the same person automatically, instead of the analyst joining the dots?
+Should sender authentication results (SPF, DKIM) be part of the data?
 
-## 13.
-Reviewer checklist
+## 13. Reviewer checklist
 
 Run these from the repo root.
 Each should pass on a clean checkout.
@@ -328,9 +347,11 @@ cd frontend; npm run lint; npm test; npm run build
 
 Then check by hand:
 
-- [ ] `python -m pytest` reports 88 passed with no warnings.
-- [ ] A fresh start seeds 12 employees and `/evidence/verify` says 273 events intact.
-- [ ] Run scan creates 26 alerts and the three planted leaks are the top scores.
+- [ ] `python -m pytest` reports 115 passed with no warnings.
+- [ ] A fresh start seeds 12 employees and `/evidence/verify` says 297 events intact.
+- [ ] Run scan creates 36 alerts, with Ryan's 90 on top, then four 85s (Kevin, Jim, and the lookalike phish to Pam and Andy).
 - [ ] Editing one event in the database makes Verify evidence name that event.
+- [ ] The Name spoofing alert on Kevin opens his email with the From line and the body highlighted.
+- [ ] Editing that email's body in the database makes Verify evidence name event 226.
 - [ ] `backend/data/samples/leaked_copy_ryan.txt` identifies as Ryan, and `leaked_copy_unmarked.txt` identifies as nobody.
 - [ ] No secret is committed: `backend/.env` is ignored and only `.env.example` is tracked.

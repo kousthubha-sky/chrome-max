@@ -2,10 +2,15 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import {
+  KIND_LABELS,
+  PHISHING_RULES,
+  RULE_LABELS,
+  flaggedFields,
   formatConfidence,
   formatSize,
   formatTime,
   metaDetails,
+  parseList,
   parseMeta,
   scoreTier,
   sortAlerts,
@@ -61,4 +66,22 @@ test('windowAround takes 5 either side and clamps at the edges', () => {
 
 test('formatConfidence never claims 100%', () => {
   assert.deepEqual([0.97, 0.5, 1, 0.9999].map(formatConfidence), ['97%', '50%', '99%+', '99%+'])
+})
+
+test('every phishing rule has a label and the received-email kind is labelled', () => {
+  assert.equal(PHISHING_RULES.size, 6)
+  for (const rule of PHISHING_RULES) assert.ok(RULE_LABELS[rule], rule)
+  assert.equal(KIND_LABELS.email_received, 'Email received')
+})
+
+test('flaggedFields maps alerts to the email parts they are about', () => {
+  const alerts = [{ rule: 'display_name_spoof' }, { rule: 'urgent_request' }, { rule: 'after_hours_access' }]
+  assert.deepEqual([...flaggedFields(alerts)].sort(), ['body', 'from'])
+  assert.deepEqual([...flaggedFields([{ rule: 'reply_to_mismatch' }, { rule: 'risky_attachment' }, { rule: 'suspicious_link' }])].sort(), ['attachments', 'links', 'replyTo'])
+  assert.equal(flaggedFields([]).size, 0)
+})
+
+test('parseList only accepts a JSON list', () => {
+  assert.deepEqual(parseList('[{"name": "a.pdf"}]'), [{ name: 'a.pdf' }])
+  for (const bad of ['{"a": 1}', 'nope', '', undefined, 'null']) assert.deepEqual(parseList(bad), [])
 })
