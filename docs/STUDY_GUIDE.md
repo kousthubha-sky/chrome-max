@@ -116,9 +116,9 @@ If an older database file exists, delete `backend\leakhunt.db` first, because th
 | 1:30 | Click Ryan's 90 | "A temp logs in at 23:00 on a Saturday, opens the margins file, and emails 1.8 MB to a competitor." | The timeline with the 23:40 email highlighted |
 | 2:30 | Click Kevin's 85 | "Six finance files in sixteen minutes after hours, then a USB copy nine minutes later." | The burst, with the USB row highlighted |
 | 3:30 | Click Jim's 85 | "Download at 17:45, USB at 17:52. Seven minutes." | The two events adjacent |
-| 4:00 | Click one of Dwight's 35s | "Dwight works late a lot, and suspects everyone. The score stays low because nothing leaves, which is why he is not a suspect." | A 35 alert with no download or USB around it |
+| 4:00 | Click one of Dwight's 35s | "Dwight works late a lot, and suspects everyone. The score stays low because nothing leaves, which is why he is not a suspect." | A 35 on a late login or file open, with no USB copy and no email to an outside address near it. The downloads nearby are small and in working hours, so they raise nothing |
 | 4:30 | Click Kevin's 80, Name spoofing | "Three hours before those downloads, an email arrived saying it was from Michael. The address is a free-mail account, and it asks for exactly those files on a USB drive. Kevin was manipulated." | The email opens with From and the body highlighted, and two reasons listed |
-| 5:30 | Click Pam's 85, Lookalike domain | "One extra letter in the sender's domain, and a link that says one address but goes to another." | From and Links highlighted, three reasons |
+| 5:30 | Click Pam's 85, Lookalike domain | "One extra letter in the sender's domain, and a link that says one address but goes to another." | From, the body and Links highlighted, three reasons |
 | 6:15 | Click Oscar's 75, Risky attachment | "An invoice whose attachment is really a program, with replies redirected elsewhere." | Reply-To and Attachments highlighted |
 | 7:00 | Click **Verify evidence** | "Every event and every email is sealed. This checks all of it." | "Evidence chain intact - 297 events verified" |
 | 7:20 | Drop `backend\data\samples\leaked_copy_ryan.txt` on the panel | "This memo leaked. Each employee's copy carries an invisible mark and slightly different wording." | "Likely leaked by Ryan Howard", confidence 99%+ |
