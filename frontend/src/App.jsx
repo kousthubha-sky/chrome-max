@@ -1,55 +1,185 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
-const API = 'http://localhost:8000'
-
-async function getJson(path, signal) {
-  const res = await fetch(`${API}${path}`, { signal })
-  if (!res.ok) throw new Error(`GET ${path} failed: HTTP ${res.status}`)
-  return res.json()
-}
+import { USE_MOCK, getAlerts, getEmployees, getTimeline, runScan, verifyEvidence } from './api.js'
+import AlertList from './components/AlertList.jsx'
+import EvidenceStatus from './components/EvidenceStatus.jsx'
+import FingerprintDrop from './components/FingerprintDrop.jsx'
+import Timeline from './components/Timeline.jsx'
+import { sortAlerts } from './lib.js'
 
 export default function App() {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
+  const [data, setData] = useState({ status: 'loading', employees: [], alerts: [], error: null })
+  const [selectedAlertId, setSelectedAlertId] = useState(null)
+  const [employeeId, setEmployeeId] = useState('')
+  const [showFull, setShowFull] = useState(false)
+  const [timeline, setTimeline] = useState({ employeeId: '', events: [], error: null })
+  const [scan, setScan] = useState({ status: 'idle', message: null })
+  const [verify, setVerify] = useState({ status: 'idle', result: null, error: null })
+
+  const fetchData = useCallback(
+    () =>
+      Promise.all([getEmployees(), getAlerts()])
+        .then(([employees, alerts]) => ({ status: 'ready', employees, alerts, error: null }))
+        .catch((err) => ({ status: 'error', employees: [], alerts: [], error: err.message })),
+    [],
+  )
 
   useEffect(() => {
-    const controller = new AbortController()
-    Promise.all([getJson('/alerts', controller.signal), getJson('/employees', controller.signal)])
-      .then(([alerts, employees]) => setData({ alerts, employees }))
-      .catch((err) => {
-        if (err.name !== 'AbortError') setError(err.message)
-      })
-    return () => controller.abort()
-  }, [])
+    let stale = false
+    fetchData().then((next) => !stale && setData(next))
+    return () => {
+      stale = true
+    }
+  }, [fetchData])
 
-  if (error) return <p>Could not load data: {error}</p>
-  if (!data) return <p>Loading...</p>
+  function retry() {
+    setData((current) => ({ ...current, status: 'loading', error: null }))
+    fetchData().then(setData)
+  }
+
+  useEffect(() => {
+    if (!employeeId) return
+    let stale = false
+    getTimeline(employeeId)
+      .then((events) => !stale && setTimeline({ employeeId, events, error: null }))
+      .catch((err) => !stale && setTimeline({ employeeId, events: [], error: err.message }))
+    return () => {
+      stale = true
+    }
+  }, [employeeId])
+
+  // The timeline in state belongs to the employee it was loaded for. Until it matches the selection, we are loading.
+  const timelineReady = timeline.employeeId === employeeId
+  const timelineStatus = !employeeId ? 'idle' : !timelineReady ? 'loading' : timeline.error ? 'error' : 'ready'
+
+  const employeesById = useMemo(() => Object.fromEntries(data.employees.map((e) => [e.id, e])), [data.employees])
+  const alerts = useMemo(() => sortAlerts(data.alerts), [data.alerts])
+  const selectedAlert = alerts.find((alert) => alert.id === selectedAlertId) ?? null
+  const brokenEventId = verify.status === 'done' && !verify.result.ok ? verify.result.first_broken_event_id : null
+
+  function selectAlert(alert) {
+    setSelectedAlertId(alert.id)
+    setEmployeeId(alert.employee_id)
+    setShowFull(false)
+  }
+
+  function chooseEmployee(id) {
+    setEmployeeId(id)
+    setSelectedAlertId(null)
+  }
+
+  async function handleScan() {
+    setScan({ status: 'loading', message: null })
+    try {
+      const { alerts_created: created } = await runScan()
+      const fresh = await getAlerts()
+      setData((current) => ({ ...current, alerts: fresh }))
+      setSelectedAlertId(null) // a scan replaces every alert, so the old selection is gone
+      setScan({ status: 'done', message: `${created} alert${created === 1 ? '' : 's'} created` })
+    } catch (err) {
+      setScan({ status: 'error', message: err.message })
+    }
+  }
+
+  async function handleVerify() {
+    setVerify({ status: 'loading', result: null, error: null })
+    try {
+      setVerify({ status: 'done', result: await verifyEvidence(), error: null })
+    } catch (err) {
+      setVerify({ status: 'error', result: null, error: err.message })
+    }
+  }
 
   return (
-    <div>
-      <h1>LeakHunt</h1>
+    <div className="app">
+      <header className="topbar">
+        <div>
+          <h1>
+            LeakHunt {USE_MOCK && <span className="mock">Mock data</span>}
+          </h1>
+          <p className="muted">Dunder Mifflin forensic desk</p>
+        </div>
+        <div className="actions">
+          <div className="action">
+            <button type="button" className="btn btn-primary" onClick={handleScan} disabled={scan.status === 'loading'}>
+              {scan.status === 'loading' ? 'Scanning...' : 'Run scan'}
+            </button>
+            <p className="status" data-tone={scan.status === 'error' ? 'bad' : undefined} aria-live="polite">
+              {scan.message}
+            </p>
+          </div>
+          <div className="action">
+            <button type="button" className="btn" onClick={handleVerify} disabled={verify.status === 'loading'}>
+              Verify evidence
+            </button>
+            <EvidenceStatus {...verify} />
+          </div>
+        </div>
+      </header>
 
-      <h2>Alerts</h2>
-      {data.alerts.length === 0 ? (
-        <p>No alerts yet. Run a scan (POST /scan) once the rules are implemented.</p>
-      ) : (
-        <ul>
-          {data.alerts.map((a) => (
-            <li key={a.id}>
-              [{a.score}] {a.rule} - {a.employee_id} - {a.reason}
-            </li>
-          ))}
-        </ul>
+      {data.status === 'error' && (
+        <div className="banner" role="alert">
+          <span>{data.error}</span>
+          <button type="button" className="btn btn-small" onClick={retry}>
+            Retry
+          </button>
+        </div>
       )}
 
-      <h2>Employees</h2>
-      <ul>
-        {data.employees.map((e) => (
-          <li key={e.id}>
-            {e.name} ({e.id}) - {e.role} - clearance {e.clearance}
-          </li>
-        ))}
-      </ul>
+      <main className="grid">
+        <section className="panel" aria-labelledby="alerts-title">
+          <h2 id="alerts-title">
+            Alerts <span className="count">{alerts.length}</span>
+          </h2>
+          {data.status === 'loading' ? (
+            <p className="empty">Loading alerts...</p>
+          ) : (
+            <AlertList
+              alerts={alerts}
+              employeesById={employeesById}
+              selectedId={selectedAlertId}
+              onSelect={selectAlert}
+            />
+          )}
+        </section>
+
+        <div className="stack">
+          <section className="panel" aria-labelledby="timeline-title">
+            <div className="panel-head">
+              <h2 id="timeline-title">Timeline</h2>
+              <select
+                aria-label="Employee"
+                value={employeeId}
+                onChange={(event) => chooseEmployee(event.target.value)}
+              >
+                <option value="" disabled>
+                  Choose an employee
+                </option>
+                {data.employees.map((employee) => (
+                  <option key={employee.id} value={employee.id}>
+                    {employee.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Timeline
+              employee={employeesById[employeeId]}
+              status={timelineStatus}
+              error={timeline.error}
+              events={timelineReady ? timeline.events : []}
+              alert={selectedAlert}
+              brokenEventId={brokenEventId}
+              showFull={showFull}
+              onToggleFull={() => setShowFull((full) => !full)}
+            />
+          </section>
+
+          <section className="panel" aria-labelledby="fingerprint-title">
+            <h2 id="fingerprint-title">Who leaked this document?</h2>
+            <FingerprintDrop employeesById={employeesById} />
+          </section>
+        </div>
+      </main>
     </div>
   )
 }
