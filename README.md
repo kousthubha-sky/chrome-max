@@ -15,14 +15,17 @@ Done:
 
 - Scaffold: FastAPI backend with all routes, React page that lists alerts and employees.
 - Team contract: models, API shapes, hash chain and the four detection rules, written down in `CLAUDE.md`.
-- Engine: SHA-256 evidence chain with tamper detection, four pluggable rules, `POST /scan`, `GET /evidence/verify`, and 23 backend tests.
+- Engine: SHA-256 evidence chain with tamper detection, four pluggable rules, `POST /scan` and `GET /evidence/verify`.
+- Seed data: 12 Office employees, two weeks of events (273), a red herring (Dwight) and three planted leaks (Jim, Ryan, Kevin), all hashed into the chain.
+- Fingerprint: `make_copy` and `identify` trace a leaked document to one employee, even after copy-paste.
+- Dashboard: alerts sorted by score, a timeline around the selected alert, a file-drop panel for the fingerprint, a verify evidence button and a scan button, with a mock mode for working without the backend.
+- Tests: 79 backend tests (`python -m pytest`) and 8 frontend unit tests (`npm test`).
 
 Next (Checkpoint 1):
 
-1. Seed data in `backend/data/seed.py`: 12 Office employees, two weeks of events, three planted leaks the rules can catch, all hashed into the chain.
-2. Fingerprint in `backend/engine/fingerprint.py`: `make_copy` and `identify`, so a leaked document points back to one employee even after copy-paste.
-3. Frontend in `frontend/`: alerts sorted by score, a timeline around the selected alert, a file-drop panel for the fingerprint, and a verify evidence button.
-4. Wrap-up: run the whole thing end to end, keep everything pushed to GitHub, and share the repo with the coordinators through the form.
+1. Look at the dashboard in a browser and polish it. It has been linted, built and unit tested, but not yet viewed.
+2. Wrap-up: run the whole thing end to end, keep everything pushed to GitHub, and share the repo with the coordinators through the form.
+3. Prepare the Checkpoint 2 walkthrough for the judges, and keep everything easy to extend.
 
 ## Run the backend
 
@@ -40,9 +43,9 @@ uvicorn main:app --reload
 The API is now on http://localhost:8000 and the interactive docs are on http://localhost:8000/docs.
 If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Bypass` first.
 
-On startup the tables are created and seeded with 3 employees and 5 events.
+On startup the tables are created and seeded with 12 employees and 273 events.
 The SQLite file is `backend/leakhunt.db` and it is git-ignored.
-To reseed from scratch, stop the server and delete that file.
+The seed only runs on an empty database, so if you have an older `leakhunt.db` from an earlier version, stop the server and delete that file to reseed.
 
 ## Run the backend tests
 
@@ -65,9 +68,10 @@ npm install
 npm run dev
 ```
 
-The page is on http://localhost:5173 and fetches `/alerts` and `/employees` from http://localhost:8000.
+The page is on http://localhost:5173 and talks to the API on http://localhost:8000.
 Start the backend first.
-Alerts stay empty until `POST /scan` has been run.
+Alerts stay empty until you click Run scan (which calls `POST /scan`).
+To work without the backend, see the mock mode in `frontend/README.md`.
 
 ## API
 
@@ -77,7 +81,7 @@ Alerts stay empty until `POST /scan` has been run.
 | `GET /alerts` | All alerts, highest score first | Done |
 | `GET /employees/{id}/timeline` | One employee's events, oldest first (404 if unknown) | Done |
 | `POST /scan` | Runs `run_rules` over all events and replaces the stored alerts | Done |
-| `POST /fingerprint/identify` | Upload a leaked file, get `{employee_id, confidence}` | Stub |
+| `POST /fingerprint/identify` | Upload a leaked file, get `{employee_id, confidence}` | Done |
 | `GET /evidence/verify` | Checks the event hash chain, returns `{ok, first_broken_event_id, events}` | Done |
 
 ## Data contract
