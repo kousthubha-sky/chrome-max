@@ -94,8 +94,7 @@ CORS is open for local dev.
 | `POST /fingerprint/identify` | multipart form with one file field named `file`. Returns `{"employee_id": str or null, "confidence": float 0.0 to 1.0}` |
 | `GET /evidence/verify` | `{"ok": bool, "first_broken_event_id": int or null, "events": int}` |
 
-Until branch `sky/engine` is merged into main, `/scan` creates no alerts and `/evidence/verify` still returns the old stub shape `{"valid": true, "events": n}`.
-Code against the shapes in the table above and use mock data until the merge.
+Run the backend tests from `backend` with `python -m pytest`.
 
 ## The four detection rules
 

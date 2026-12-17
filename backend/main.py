@@ -34,7 +34,7 @@ def list_employees(session: Session = Depends(get_session)):
 @app.get("/alerts", response_model=list[Alert])
 def list_alerts(session: Session = Depends(get_session)):
     """All alerts, highest score first."""
-    return session.exec(select(Alert).order_by(col(Alert.score).desc())).all()
+    return session.exec(select(Alert).order_by(col(Alert.score).desc(), col(Alert.id))).all()
 
 
 @app.get("/employees/{employee_id}/timeline", response_model=list[Event])
@@ -68,6 +68,7 @@ def fingerprint_identify(file: UploadFile, session: Session = Depends(get_sessio
 
 @app.get("/evidence/verify")
 def evidence_verify(session: Session = Depends(get_session)):
-    """Check the event hash chain for tampering."""
+    """Check the event hash chain for tampering. Reports the first broken event, if any."""
     events = session.exec(select(Event).order_by(col(Event.id))).all()
-    return {"valid": verify_chain(events), "events": len(events)}
+    ok, first_broken_event_id = verify_chain(events)
+    return {"ok": ok, "first_broken_event_id": first_broken_event_id, "events": len(events)}

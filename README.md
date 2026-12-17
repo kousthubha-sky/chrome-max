@@ -3,7 +3,8 @@
 A digital forensic system that finds and investigates data leaks at a fictional paper company (Dunder Mifflin).
 
 This repo is the shared base the whole team branches from.
-The routes exist and return data, but the detection rules, the evidence chain and the fingerprinting are stubs.
+The routes, the detection rules and the evidence chain work.
+Only the fingerprinting is still a stub.
 
 Stack: Python FastAPI + SQLModel + SQLite backend, React (Vite) frontend.
 
@@ -29,6 +30,16 @@ On startup the tables are created and seeded with 3 employees and 5 events.
 The SQLite file is `backend/leakhunt.db` and it is git-ignored.
 To reseed from scratch, stop the server and delete that file.
 
+## Run the backend tests
+
+From the `backend` folder, with the virtual environment active:
+
+```powershell
+python -m pytest
+```
+
+The tests use an in-memory database, so they never touch `leakhunt.db`.
+
 ## Run the frontend
 
 Requires Node 20 or newer.
@@ -42,7 +53,7 @@ npm run dev
 
 The page is on http://localhost:5173 and fetches `/alerts` and `/employees` from http://localhost:8000.
 Start the backend first.
-Alerts stay empty until the rules in `backend/engine/rules.py` are implemented and `POST /scan` has been run.
+Alerts stay empty until `POST /scan` has been run.
 
 ## API
 
@@ -51,9 +62,9 @@ Alerts stay empty until the rules in `backend/engine/rules.py` are implemented a
 | `GET /employees` | All employees | Done |
 | `GET /alerts` | All alerts, highest score first | Done |
 | `GET /employees/{id}/timeline` | One employee's events, oldest first (404 if unknown) | Done |
-| `POST /scan` | Runs `run_rules` over all events and replaces the stored alerts | Stub (no rules yet) |
+| `POST /scan` | Runs `run_rules` over all events and replaces the stored alerts | Done |
 | `POST /fingerprint/identify` | Upload a leaked file, get `{employee_id, confidence}` | Stub |
-| `GET /evidence/verify` | Checks the event hash chain, returns `{valid, events}` | Stub |
+| `GET /evidence/verify` | Checks the event hash chain, returns `{ok, first_broken_event_id, events}` | Done |
 
 ## Data contract
 
