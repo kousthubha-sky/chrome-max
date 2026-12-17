@@ -10,7 +10,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
-from models import Alert, Event
+from models import Alert, Email, Employee, Event
 
 COMPANY_DOMAIN = "dundermifflin.example"
 BUSINESS_START_HOUR = 7  # inclusive, UTC
@@ -176,15 +176,24 @@ RULES: list[Callable[[list[Event]], list[Alert]]] = [
 ]
 
 
-def run_rules(events: list[Event]) -> list[Alert]:
+def run_rules(events: list[Event], emails: list[Email] | None = None, employees: list[Employee] | None = None) -> list[Alert]:
     """Run every registered rule over an event log.
 
     Args:
         events: Events in any order (they are sorted by ts here).
+        emails: the Email rows of received-email events. When given, the phishing rules run too.
+        employees: needed by the phishing rules that compare display names against real names.
 
     Returns:
         New Alert objects, NOT yet saved (id is None). /scan persists them.
         Each has event_id, employee_id, rule, score (0-100) and a plain-English reason.
+        Calling it with events alone behaves exactly as it did before Checkpoint 2.
     """
     ordered = sorted(events, key=_ts)
-    return [alert for rule in RULES for alert in rule(ordered)]
+    alerts = [alert for rule in RULES for alert in rule(ordered)]
+    if emails:
+        # Imported here because phishing.py imports helpers from this module.
+        from engine.phishing import PHISHING_RULES
+
+        alerts += [alert for rule in PHISHING_RULES for alert in rule(ordered, emails, employees or [])]
+    return alerts
